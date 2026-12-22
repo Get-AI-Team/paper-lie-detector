@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文测谎仪：是手滑，还是造假？｜开源论文诚信检查 skill</title>
+<meta name="description" content="开源的 AI agent skill，检查论文的数字、图片、原始数据和参考文献，逐条区分是失误还是可能造假。支持 Claude Code、Codex、Cursor 和 Get Run。">
+<link rel="canonical" href="https://get-ai-team.github.io/paper-lie-detector/">
+<link rel="alternate" hreflang="zh-CN" href="https://get-ai-team.github.io/paper-lie-detector/">
+<link rel="alternate" hreflang="en" href="https://get-ai-team.github.io/paper-lie-detector/en/">
+<link rel="alternate" hreflang="x-default" href="https://get-ai-team.github.io/paper-lie-detector/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="论文测谎仪：是手滑，还是造假？">
+<meta property="og:description" content="给 AI agent 装上论文诚信检查能力：查数字、图片、原始数据和文献，分清失误和造假。">
+<meta property="og:url" content="https://get-ai-team.github.io/paper-lie-detector/">
+<meta property="og:image" content="https://get-ai-team.github.io/paper-lie-detector/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"论文测谎仪","alternateName":"Paper Lie Detector","description":"检查论文的数字、图片、原始数据和参考文献，区分失误和造假的开源 AI agent skill。","codeRepository":"https://github.com/Get-AI-Team/paper-lie-detector","license":"https://opensource.org/license/mit","inLanguage":["zh-CN","en"],"sponsor":{"@type":"Organization","name":"Get Run","url":"https://get-apikey.com/"}}
+</script>
+</head>
+<body>
+<header class="band"><div class="in">
+  <a class="mark" href="./">论文测谎仪</a>
+  <a class="opt" href="#cases">案例</a>
+  <a class="opt" href="#how">怎么分</a>
+  <a href="https://github.com/Get-AI-Team/paper-lie-detector">GitHub</a>
+  <a href="en/" lang="en" hreflang="en">English</a>
+</div></header>
+
+<main>
+<div class="hero">
+  <div class="band"><div class="in">
+    <h1>论文测谎仪</h1>
+    <p class="ask">是手滑，还是造假？</p>
+    <p class="say">一套开源的 AI agent skill。给它一篇论文，它会查数字、图片、原始数据和参考文献，再逐条告诉你：哪些一次失误就能解释，哪些解释不了。</p>
+    <div class="go">
+      <button class="copy" type="button">复制安装 prompt</button>
+      <a class="support" href="https://get-apikey.com/?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=hero"><picture><source srcset="img/get-run-dark.svg" media="(prefers-color-scheme:dark)"><img src="img/get-run.svg" width="30" height="30" alt=""></picture>Get Run 支持的项目</a>
+      <p class="hint">粘贴给 Claude Code、Codex、Cursor 或 Get Run，它会自己装好。</p>
+    </div>
+  </div></div>
+  <svg id="trace" data-kind="trace" role="img" aria-label="一条测谎曲线：先是一次小抖动，标着手滑；后面是一阵剧烈波动，标着手滑解释不了"></svg>
+</div>
+
+<section id="cases" class="band soft"><div class="in">
+  <h2>数据自己会露馅</h2>
+  <p class="lead">下面两个案例都有学校通报和期刊撤稿，原始数据也都公开。我们用这套 skill 重新跑了一遍，你也可以<a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/cases">自己重跑</a>。结论早已公布，所以这里看的是它能找到什么，不是盲测成绩。</p>
+
+  <article class="case">
+    <div>
+      <h3>两个不同的实验，35&nbsp;个数，个个恰好差&nbsp;5</h3>
+      <p>一组来自图 4c，一组来自扩展数据图 6m，细胞不同，处理也不同。把前一组的每个数加上 5，就是后一组。</p>
+      <p>我们查了 12 个数据文件，像这样整列只差一个常数的，一共有 6 对。</p>
+      <dl>
+        <div><dt>论文</dt><dd><a href="https://www.nature.com/articles/s41586-024-08248-5">Human HDAC6 senses valine abundancy to regulate DNA damage</a>，Nature，2025</dd></div>
+        <div><dt>官方结论</dt><dd><a href="https://finance.sina.com.cn/roll/2026-05-06/doc-inhwyiyc8989642.shtml">同济大学通报</a>：10 张图表的细胞数没有“进行客观计数，存在学术不端行为”；另有 3 张图片重复，“存在误用情况”。<a href="https://www.nature.com/articles/s41586-026-10942-5">Nature 于 2026 年 7 月撤稿</a>，有 5 位作者不同意。</dd></div>
+        <div><dt>skill 判定</dt><dd>手滑解释不了。贴错一列只会得到相同的数，不会整列多出 5。</dd></div>
+      </dl>
+      <a class="more" href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/examples/cases/china.md">看完整过程</a>
+    </div>
+    <figure>
+      <svg data-kind="parallel" height="400" role="img" aria-label="两组各 35 个数的折线，形状完全相同，每一点都相差 5"></svg>
+      <figcaption>γH2AX 染色的定量结果。下：图 4c，shNC，24 小时。上：扩展数据图 6m，KI#5，0.4 mM 缬氨酸。数据取自论文随附的 Source Data。</figcaption>
+    </figure>
+  </article>
+
+  <article class="case">
+    <div>
+      <h3>两组独立的测量，小数点后八位都一样</h3>
+      <p>这两列是两种处理下的类器官，本该各测各的。8 行里有 7 行，小数部分一位不差，只有整数部分换了。</p>
+      <dl>
+        <div><dt>论文</dt><dd><a href="https://www.nature.com/articles/s43018-023-00715-8">Targeted activation of ferroptosis in colorectal cancer via LGR4 targeting overcomes acquired drug resistance</a>，Nature Cancer，2024</dd></div>
+        <div><dt>官方结论</dt><dd><a href="https://www.news.cn/politics/20260530/4f8721fb49ec484993d06c390032d971/c.html">南开大学通报</a>：11 张图表的部分数据“由估算完成”，2 张重复使用数据，1 张粘贴错误，“存在学术不端行为”。<a href="https://www.nature.com/articles/s43018-026-01224-0">Nature Cancer 于 2026 年 7 月撤稿</a>。作者承认改动过数据，包括套用数据模板；有 16 位作者不同意撤稿。</dd></div>
+        <div><dt>skill 判定</dt><dd>手滑解释不了。复制错了，整数部分也会一起被复制过来。</dd></div>
+      </dl>
+      <a class="more" href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/examples/cases/china.md#案例二">看完整过程</a>
+    </div>
+    <figure>
+      <table class="digits">
+        <thead><tr><th scope="col">SLC7A11 过表达<br>+ RSL3</th><th scope="col">LGR4 抗体 + SLC7A11 过表达<br>+ RSL3</th></tr></thead>
+        <tbody>
+          <tr><td>19.<b>06906907</b></td><td>29.<b>06906907</b></td></tr>
+          <tr><td>14.<b>1955836</b></td><td>34.<b>1955836</b></td></tr>
+          <tr><td>15.<b>77327963</b></td><td>45.<b>77327963</b></td></tr>
+          <tr><td>19.99491094</td><td>30</td></tr>
+          <tr><td>36.<b>02288149</b></td><td>16.<b>02288149</b></td></tr>
+          <tr><td>27.<b>15909091</b></td><td>23.<b>15909091</b></td></tr>
+          <tr><td>28.<b>84764114</b></td><td>8.<b>84764114</b></td></tr>
+          <tr><td>21.<b>18965517</b></td><td>14.<b>18965517</b></td></tr>
+        </tbody>
+      </table>
+      <figcaption>图 5m，每个类器官中 EthD-1 染色面积的占比（%）。数据取自论文随附的 Source Data，原样照录。</figcaption>
+    </figure>
+  </article>
+</div></section>
+
+<section id="how" class="band"><div class="in">
+  <h2>先当它是失误，解释不通再升级</h2>
+  <p class="lead">贴错一张图，和改过一张图，后果完全不同。每条异常都先找最普通的失误去解释，找不到才往上判，并写明还差什么证据。</p>
+
+  <div class="flip">
+    <div class="pair">
+      <figure><img src="img/a.png" width="420" height="420" alt="图 A：合成的荧光细胞照片"><figcaption>图 A，对照组，24 小时</figcaption></figure>
+      <figure><img id="d" src="img/d.png" width="420" height="420" alt="图 D：另一张较暗的荧光细胞照片"><figcaption>图 D，给药组，48 小时</figcaption></figure>
+    </div>
+    <div>
+      <h3>这两张照片，来自两只不同的动物吗？</h3>
+      <p class="mute" id="flipnote" style="margin-top:14px">论文说是。看起来也确实不一样。</p>
+      <button class="line" id="flip" type="button">把图 D 翻过来</button>
+    </div>
+  </div>
+
+  <ul class="grades">
+    <li style="--c:var(--mint)"><h3>正常</h3><p>有写明的，或行业通行的理由。</p><p>两张图共用一张对照照片，图注里写了。</p></li>
+    <li style="--c:var(--mint)"><h3>手滑</h3><p>一步失误就能解释，还有别的证据支持。</p><p>均值 5.92 算不出来，摘要里写的是 5.29。</p></li>
+    <li style="--c:var(--amber)"><h3>说不清</h3><p>两种解释都站得住，写明要什么材料才能定。</p><p>p 写成 .041，重算是 .074，恰好跨过了显著线。</p></li>
+    <li style="--c:var(--red)"><h3>手滑解释不了</h3><p>试过的失误解释都不成立，而且有硬证据。</p><p>照片翻转、调暗之后，标成另一只动物。</p></li>
+  </ul>
+  <p class="mute" style="margin-top:30px;font-size:14px">照片和例子来自我们自编的<a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/demo">演示论文</a>，图片由程序合成。</p>
+</div></section>
+
+<section class="band soft"><div class="in two">
+  <h2>它查什么，<br>不查什么</h2>
+  <ul class="list">
+    <li><b>数字</b><span>均值、标准差、百分比、p 值、置信区间，能不能同时成立。</span></li>
+    <li><b>图片</b><span>重复使用、翻转、旋转、缩放、局部复制。</span></li>
+    <li><b>原始数据</b><span>固定差值、整段重复、排序错位、混用字体，跨图、跨文件一起比。</span></li>
+    <li><b>参考文献</b><span>是否存在，DOI 对不对，有没有撤稿，是不是 AI 编的。</span></li>
+    <li><b>不查</b><span class="mute">抄袭、代写、署名争议。</span></li>
+    <li><b>不下的结论</b><span class="mute">论文里看不出人的动机。是否构成学术不端，由学校、期刊和主管部门认定。没查出问题，也不等于论文没问题。</span></li>
+  </ul>
+</div></section>
+
+<section id="install" class="band"><div class="in two">
+  <div>
+    <h2>装进你的 agent</h2>
+    <p class="lead">复制这段话，发给你在用的 AI agent。</p>
+  </div>
+  <div>
+    <div class="prompt" id="prompt">帮我安装「论文测谎仪」skill：从 https://github.com/Get-AI-Team/paper-lie-detector 下载 skills 目录里的 6 个文件夹，原样放进你的 skill 目录。如果已有同名的，先问我再覆盖。装好后告诉我怎么用，再问我要查哪篇论文。</div>
+    <div class="go">
+      <button class="copy" type="button">复制安装 prompt</button>
+      <a href="https://github.com/Get-AI-Team/paper-lie-detector">在 GitHub 上查看</a>
+    </div>
+    <p class="after">习惯用命令行：<code>npx skills add Get-AI-Team/paper-lie-detector</code></p>
+    <p class="after">还没有能用 skill 的 agent？<a href="https://get-apikey.com/download?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=install">Get Run 桌面端</a>可以直接导入，支持 macOS、Windows 和 Linux。</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+  <a class="support" href="https://get-apikey.com/?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=footer"><picture><source srcset="img/get-run-dark.svg" media="(prefers-color-scheme:dark)"><img src="img/get-run.svg" width="30" height="30" alt=""></picture>Get Run 支持的项目</a>
+  <a href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/CONTRIBUTING.md">参与贡献</a>
+  <a href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/LICENSE">MIT 许可</a>
+  <a href="en/" lang="en" hreflang="en">English</a>
+</div></footer>
+<p class="sr" id="live" role="status"></p>
+
+<script type="application/json" id="text">
+{"copied":"已复制，去粘贴吧","failed":"没能复制，请手动选中下面的文字",
+"flip":"把图 D 翻过来","unflip":"翻回去",
+"unflipped":"论文说是。看起来也确实不一样。",
+"flipped":"左右翻转、调回对比度之后，每个细胞都对得上。贴错文件，不会顺手把照片翻过来。",
+"trace":null,"oops":"手滑","fraud":"手滑解释不了",
+"parallel":{"note":"差 5","x":"35 个数，按表格顺序",
+"a":[13,42.3,14.1,12.9,13.7,9.6,11.1,13.3,14.7,13.9,16.4,18.4,17.4,16.05,23.85,23.25,12.9,8.4,10.2,13.35,26.88,23.52,20.3,17.5,18.2,16.7,17.4,18.3,20.4,23.8,20.5,26.3,25.2,27.48,26.04],
+"b":[18,47.3,19.1,17.9,18.7,14.6,16.1,18.3,19.7,18.9,21.4,23.4,22.4,21.05,28.85,28.25,17.9,13.4,15.2,18.35,31.88,28.52,25.3,22.5,23.2,21.7,22.4,23.3,25.4,28.8,25.5,31.3,30.2,32.48,31.04]}}
+</script>
+<script src="main.js"></script>
+</body>
+</html>

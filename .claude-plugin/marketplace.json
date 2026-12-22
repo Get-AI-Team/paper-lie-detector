@@ -1,0 +1,12 @@
+{
+  "name": "get-run",
+  "description": "Get Run 开源的 skill 合集",
+  "owner": { "name": "Get Run", "url": "https://get-apikey.com/" },
+  "plugins": [
+    {
+      "name": "paper-lie-detector",
+      "source": "./",
+      "description": "论文测谎仪：检查论文的数字、图片、原始数据和参考文献，区分手滑和造假。"
+    }
+  ]
+}

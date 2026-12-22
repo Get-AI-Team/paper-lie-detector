@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Lie Detector: oops, or fraud? Open-source research integrity skills</title>
+<meta name="description" content="Open-source AI agent skills that check a paper’s numbers, figures, raw data and references, and separate honest errors from possible fabrication. Works with Claude Code, Codex, Cursor and Get Run.">
+<link rel="canonical" href="https://get-ai-team.github.io/paper-lie-detector/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://get-ai-team.github.io/paper-lie-detector/">
+<link rel="alternate" hreflang="en" href="https://get-ai-team.github.io/paper-lie-detector/en/">
+<link rel="alternate" hreflang="x-default" href="https://get-ai-team.github.io/paper-lie-detector/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paper Lie Detector: oops, or fraud?">
+<meta property="og:description" content="Give your AI agent a research integrity check: numbers, figures, raw data and references, with honest errors kept apart from fraud.">
+<meta property="og:url" content="https://get-ai-team.github.io/paper-lie-detector/en/">
+<meta property="og:image" content="https://get-ai-team.github.io/paper-lie-detector/img/og.en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Paper Lie Detector","alternateName":"论文测谎仪","description":"Open-source AI agent skills that check a paper’s numbers, figures, raw data and references, and separate honest errors from fraud.","codeRepository":"https://github.com/Get-AI-Team/paper-lie-detector","license":"https://opensource.org/license/mit","inLanguage":["zh-CN","en"],"sponsor":{"@type":"Organization","name":"Get Run","url":"https://get-apikey.com/"}}
+</script>
+</head>
+<body>
+<header class="band"><div class="in">
+  <a class="mark" href="./">Paper Lie Detector</a>
+  <a class="opt" href="#cases">Cases</a>
+  <a class="opt" href="#how">How it decides</a>
+  <a href="https://github.com/Get-AI-Team/paper-lie-detector">GitHub</a>
+  <a href="../" lang="zh-CN" hreflang="zh-CN">中文</a>
+</div></header>
+
+<main>
+<div class="hero">
+  <div class="band"><div class="in">
+    <h1>Paper Lie Detector</h1>
+    <p class="ask">Oops, or fraud?</p>
+    <p class="say">Open-source skills for AI agents. Give them a paper, and they check the numbers, figures, raw data and references, then tell you which problems a simple mistake explains and which it can’t.</p>
+    <div class="go">
+      <button class="copy" type="button">Copy install prompt</button>
+      <a class="support" href="https://get-apikey.com/?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=hero-en"><picture><source srcset="../img/get-run-dark.svg" media="(prefers-color-scheme:dark)"><img src="../img/get-run.svg" width="30" height="30" alt=""></picture>Supported by Get Run</a>
+      <p class="hint">Paste it into Claude Code, Codex, Cursor or Get Run. Your agent does the rest.</p>
+    </div>
+  </div></div>
+  <svg id="trace" data-kind="trace" role="img" aria-label="A polygraph trace: one small blip labelled a slip, then a burst of violent swings labelled not a slip"></svg>
+</div>
+
+<section id="cases" class="band soft"><div class="in">
+  <h2>The data give it away</h2>
+  <p class="lead">Both papers below were retracted, and their data are public. We ran these skills on them, and <a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/cases">you can too</a>. The outcomes were already known, so this shows what the skills can find. It isn’t a blind test.</p>
+
+  <article class="case">
+    <div>
+      <h3>A study of honesty, with mileage no real drivers would produce</h3>
+      <p>An insurer asked customers for their odometer readings. Real mileage bunches around a typical figure. Here every distance up to 50,000 miles is about equally common, and then it stops dead.</p>
+      <p>The starting readings are also in two fonts, exactly half and half. In one, people round their numbers, as people do. In the other, almost nobody does.</p>
+      <dl>
+        <div><dt>Paper</dt><dd><a href="https://doi.org/10.1073/pnas.1209746109">Signing at the beginning makes ethics salient and decreases dishonest self-reports in comparison to signing at the end</a>, PNAS, 2012</dd></div>
+        <div><dt>Outcome</dt><dd><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8463784/">Retracted by the editors in September 2021</a>, citing <a href="https://datacolada.org/98">evidence published by Data Colada</a>. The authors <a href="https://retractionwatch.com/2021/09/14/highly-criticized-paper-on-dishonesty-retracted/">all agreed the data appeared fraudulent</a>. Who made them up is not publicly established.</dd></div>
+        <div><dt>Verdict</dt><dd>Not a slip. No single mistake gives a flat distribution, a hard cutoff and a second font without round numbers.</dd></div>
+      </dl>
+      <a class="more" href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/examples/cases/us.md">See the full analysis</a>
+    </div>
+    <figure>
+      <svg data-kind="flat" height="330" role="img" aria-label="Bar chart of miles driven by 13,488 customers. Ten bars from 0 to 50,000 miles are almost the same height, between 1,298 and 1,400. Beyond 50,000 there are none."></svg>
+      <figcaption>Customers by miles driven on their first car between the two readings, in bins of 5,000. n = 13,488. Data from <a href="https://osf.io/4b7mu/">OSF</a>. Data Colada first reported both patterns.</figcaption>
+      <div class="fonts">
+        <div class="calibri"><strong>1,275</strong><span>of 6,744 starting readings in Calibri end in 000</span></div>
+        <div class="cambria"><strong>5</strong><span>of 6,744 starting readings in Cambria end in 000</span></div>
+      </div>
+    </figure>
+  </article>
+
+  <article class="case">
+    <div>
+      <h3>Thirteen rows out of order, all pointing the same way</h3>
+      <p>This data file is sorted by group, then by creativity score. The 135 people who didn’t cheat are in perfect order. Among the 43 who did, 13 rows are out of place.</p>
+      <p>All 13 scores are higher than their position allows. Each one helps the paper’s claim that cheating makes you more creative.</p>
+      <dl>
+        <div><dt>Paper</dt><dd><a href="https://doi.org/10.1177/0956797614520714">Evil Genius? How Dishonesty Can Lead to Greater Creativity</a>, Psychological Science, 2014</dd></div>
+        <div><dt>Outcome</dt><dd><a href="https://doi.org/10.1177/09567976231187595">Retracted in July 2023</a>. A Harvard Business School committee <a href="https://www.thecrimson.com/article/2024/3/15/gino-harvard-investigation-report">found one of the authors responsible for research misconduct</a>, and <a href="https://www.nbcnews.com/news/us-news/harvard-revokes-tenure-professor-famous-ethics-studies-first-time-80-y-rcna209108">Harvard revoked the author’s tenure in 2025</a>. The author denies the allegations.</dd></div>
+        <div><dt>Verdict</dt><dd>Not a slip. Random errors would fall in both groups and go both ways.</dd></div>
+      </dl>
+      <a class="more" href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/examples/cases/us.md#case-2">See the full analysis</a>
+    </div>
+    <figure>
+      <svg data-kind="order" height="400" role="img" aria-label="Scores of 43 participants in file order. Thirty form a rising line. Thirteen sit above it."></svg>
+      <figcaption>Number of uses for a newspaper that each cheater came up with, in file order. Red: rows that break the sort. Data posted by <a href="https://datacolada.org/111">Data Colada</a>, who first reported the 13 rows.</figcaption>
+    </figure>
+  </article>
+</div></section>
+
+<section id="how" class="band"><div class="in">
+  <h2>Assume a mistake first</h2>
+  <p class="lead">Pasting the wrong image and altering an image are very different things. Every anomaly is first tested against ordinary mistakes. It moves up only when none of them fits, and the report says what evidence is still missing.</p>
+
+  <div class="flip">
+    <div class="pair">
+      <figure><img src="../img/a.png" width="420" height="420" alt="Panel A: a synthetic fluorescence image of cells"><figcaption>Panel A, control, 24 h</figcaption></figure>
+      <figure><img id="d" src="../img/d.png" width="420" height="420" alt="Panel D: another, dimmer fluorescence image of cells"><figcaption>Panel D, treated, 48 h</figcaption></figure>
+    </div>
+    <div>
+      <h3>Do these photos come from two different animals?</h3>
+      <p class="mute" id="flipnote" style="margin-top:14px">The paper says so. They do look different.</p>
+      <button class="line" id="flip" type="button">Flip panel D</button>
+    </div>
+  </div>
+
+  <ul class="grades">
+    <li style="--c:var(--mint)"><h3>Fine</h3><p>There is a stated reason, or it’s normal practice.</p><p>Two figures share a control photo, and the legend says so.</p></li>
+    <li style="--c:var(--mint)"><h3>Slip</h3><p>One mistake explains it, and other evidence agrees.</p><p>A mean of 5.92 is impossible. The abstract says 5.29.</p></li>
+    <li style="--c:var(--amber)"><h3>Unclear</h3><p>Both readings hold up. The report says what would settle it.</p><p>p is given as .041 but works out to .074, just across the line.</p></li>
+    <li style="--c:var(--red)"><h3>Not a slip</h3><p>Every ordinary mistake was ruled out, and there is hard evidence.</p><p>A photo was flipped, dimmed and labelled as another animal.</p></li>
+  </ul>
+  <p class="mute" style="margin-top:30px;font-size:14px">The photos and examples come from a <a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/demo">demo paper</a> we made up. The images are computer-generated.</p>
+</div></section>
+
+<section class="band soft"><div class="in two">
+  <h2>What it checks, and what it doesn’t</h2>
+  <ul class="list">
+    <li><b>Numbers</b><span>Can the means, SDs, percentages, p values and intervals all be true at once?</span></li>
+    <li><b>Figures</b><span>Images reused, flipped, rotated, rescaled or partly cloned.</span></li>
+    <li><b>Raw data</b><span>Constant offsets, copied blocks, broken sort order and mixed fonts, compared across figures and files.</span></li>
+    <li><b>References</b><span>Do they exist, match their DOI and remain unretracted, or did an AI invent them?</span></li>
+    <li><b>Not checked</b><span class="mute">Plagiarism, ghostwriting and authorship disputes.</span></li>
+    <li><b>Not decided</b><span class="mute">A paper can’t show intent. Misconduct is for institutions, journals and regulators to determine. Finding nothing doesn’t mean a paper is sound.</span></li>
+  </ul>
+</div></section>
+
+<section id="install" class="band"><div class="in two">
+  <div>
+    <h2>Add it to your agent</h2>
+    <p class="lead">Copy this and send it to the AI agent you use.</p>
+  </div>
+  <div>
+    <div class="prompt" id="prompt">Install the Paper Lie Detector skills for me: download the 6 folders in the skills directory of https://github.com/Get-AI-Team/paper-lie-detector and put them, unchanged, in your skills directory. If any already exist, ask me before overwriting. Then tell me how to use them and ask which paper I want to check. The skills are written in Chinese; always reply to me in English.</div>
+    <div class="go">
+      <button class="copy" type="button">Copy install prompt</button>
+      <a href="https://github.com/Get-AI-Team/paper-lie-detector">View on GitHub</a>
+    </div>
+    <p class="after">Prefer the command line? <code>npx skills add Get-AI-Team/paper-lie-detector</code></p>
+    <p class="after">No agent that runs skills yet? <a href="https://get-apikey.com/download?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=install-en">Get Run for desktop</a> can import them directly, on macOS, Windows and Linux.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+  <a class="support" href="https://get-apikey.com/?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=footer-en"><picture><source srcset="../img/get-run-dark.svg" media="(prefers-color-scheme:dark)"><img src="../img/get-run.svg" width="30" height="30" alt=""></picture>A project supported by Get Run</a>
+  <a href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/CONTRIBUTING.md">Contribute</a>
+  <a href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/LICENSE">MIT License</a>
+  <a href="../" lang="zh-CN" hreflang="zh-CN">中文</a>
+</div></footer>
+<p class="sr" id="live" role="status"></p>
+
+<script type="application/json" id="text">
+{"copied":"Copied. Now paste it","failed":"Couldn’t copy. Select the text below",
+"flip":"Flip panel D","unflip":"Flip it back",
+"unflipped":"The paper says so. They do look different.",
+"flipped":"Mirrored and with the contrast restored, every cell lines up. Pasting the wrong file doesn’t flip the photo.",
+"trace":null,"oops":"a slip","fraud":"not a slip",
+"flat":{"x":"miles","bins":[1356,1400,1298,1354,1324,1392,1342,1370,1313,1339]},
+"order":{"x":"43 cheaters, in file order",
+"v":[3,3,4,4,13,9,5,5,9,5,9,8,9,5,6,6,9,11,14,6,8,10,7,7,8,7,7,14,8,8,8,8,8,9,10,10,10,10,11,11,11,12,13],
+"off":[4,5,8,10,11,12,16,17,18,20,21,24,27]}}
+</script>
+<script src="../main.js"></script>
+</body>
+</html>
