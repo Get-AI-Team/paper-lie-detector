@@ -20,7 +20,17 @@
    - 涂抹：一块背景过于干净或过于均匀，噪声与周围不同；
    - 流式散点图里成团的相同点。
 
-   放大到单个条带和单个细胞去看。看着像，就把两块裁出来并排、翻转后再比。
+   放大到单个条带和单个细胞去看。看着像，就把两块裁出来并排、翻转后再比。坐标是左、上、右、下，不要翻转就去掉 `ImageOps.mirror`：
+   ```bash
+   uv run --with pillow python -c "
+   from PIL import Image, ImageOps
+   im = Image.open('fig2.png').convert('L')
+   a, b = im.crop((26, 44, 446, 464)), im.crop((472, 516, 892, 936))
+   b = ImageOps.mirror(b)
+   out = Image.new('L', (a.width + b.width + 10, max(a.height, b.height)), 255)
+   out.paste(ImageOps.autocontrast(a), (0, 0)); out.paste(ImageOps.autocontrast(b), (a.width + 10, 0))
+   out.resize((out.width * 2, out.height * 2)).save('compare.png')"
+   ```
 
 4. **对照图注**。这两处按论文的说法，应该是不同的样本吗？图注或方法里有没有写共用对照、同一视野、拼接？
 
