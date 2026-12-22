@@ -10,13 +10,17 @@ ROOT = Path(__file__).parents[1]
 class Repo(unittest.TestCase):
     def test_frontmatter(self):
         skills = sorted(ROOT.glob("skills/*/SKILL.md"))
-        self.assertEqual(len(skills), 6)
+        self.assertEqual(len(skills), 1)
         for f in skills:
             m = re.match(r"---\nname: (.+)\ndescription: (.+)\n---\n", f.read_text(encoding="utf-8"))
             self.assertTrue(m, f)
             self.assertEqual(m[1], f.parent.name)
             self.assertRegex(m[1], r"^[a-z0-9-]{1,64}$")
             self.assertLessEqual(len(m[2]), 1024)
+            body = f.read_text(encoding="utf-8")
+            for part in ("references", "scripts"):
+                for used in (f.parent / part).glob("*.*"):
+                    self.assertIn(used.name, body + "".join(r.read_text(encoding="utf-8") for r in f.parent.glob("references/*.md")), f"{used.name} 没有被引用")
             self.assertNotIn(": ", m[2], f"{f}: 描述里的“冒号加空格”会破坏 YAML")
 
     def test_relative_links(self):

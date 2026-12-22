@@ -1,8 +1,3 @@
----
-name: check-paper-images
-description: 检查论文图片有没有重复使用、翻转、旋转、拼接或局部涂改，适用于显微照片、Western blot、凝胶、流式图等。用户给出论文 PDF 或图片，问图有没有问题、是不是 P 过、两张图是不是同一张时使用。Find duplicated, flipped, rotated or spliced regions in paper figures (microscopy, blots, gels).
----
-
 # 查图片
 
 程序负责找候选，眼睛负责确认。需要你能看图；当前模型不能看图时，只把对照图交给用户，不下结论。
@@ -38,4 +33,4 @@ description: 检查论文图片有没有重复使用、翻转、旋转、拼接�
 - `similarity` 是对齐后的像素相关性，不是“造假概率”。
 - 没有匹配，不等于没有问题。看 `notes` 里哪些图纹理太少。
 
-[Bik 等 2016](https://doi.org/10.1128/mBio.00809-16) 人工查看了 20,621 篇论文，3.8% 有不当的图片重复，其中至少一半带有刻意修改的特征。换句话说，另一半未必是故意的，所以要接着用 `oops-or-fraud` 判断。
+[Bik 等 2016](https://doi.org/10.1128/mBio.00809-16) 人工查看了 20,621 篇论文，3.8% 有不当的图片重复，其中至少一半带有刻意修改的特征。换句话说，另一半未必是故意的，所以要接着按 [verdict.md](verdict.md) 判断。

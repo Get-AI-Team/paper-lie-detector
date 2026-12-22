@@ -58,8 +58,8 @@ def svg(title, sub, oops, fraud):
 
 
 here = Path(__file__).parent
-(here / "banner.svg").write_text(svg("论文测谎仪", "是手滑，还是造假？", "手滑", "手滑解释不了"), encoding="utf-8")
-(here / "banner.en.svg").write_text(svg("Paper Lie Detector", "Oops, or fraud?", "oops", "not an oops"), encoding="utf-8")
+(here / "banner.svg").write_text(svg("论文测谎仪", "一个 skill，检查学术不端", "手滑", "手滑解释不了"), encoding="utf-8")
+(here / "banner.en.svg").write_text(svg("Paper Lie Detector", "One skill to check for research misconduct", "a slip", "not a slip"), encoding="utf-8")
 
 # 分享图 1200×630：同一幅画面，放在更高的画布中央
 for name, src in (("og.png", "banner.svg"), ("og.en.png", "banner.en.svg")):

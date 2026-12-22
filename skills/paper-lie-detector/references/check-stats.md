@@ -1,11 +1,6 @@
----
-name: check-paper-stats
-description: 检查论文里报告的数字彼此对不对得上：均值与样本量（GRIM）、均值与标准差（GRIMMER）、百分比与人数、t/F/r/χ²/z 与 p 值、置信区间与 p 值。用户给出论文表格或统计结果、怀疑数字有问题、想重算 p 值时使用。Check reported statistics for internal consistency (GRIM, GRIMMER, p-value recomputation, CI vs p).
----
-
 # 查数字
 
-只用论文写出来的数字，看它们能不能同时成立。脚本 [scripts/check_stats.py](scripts/check_stats.py) 只需要 Python，不用装别的。
+只用论文写出来的数字，看它们能不能同时成立。脚本 [scripts/check_stats.py](../scripts/check_stats.py) 只需要 Python，不用装别的。
 
 ## 步骤
 
@@ -50,4 +45,4 @@ description: 检查论文里报告的数字彼此对不对得上：均值与样�
 - `slips` 里的 `chance` 是随便一个数字也能碰巧符合的概率。0.76 的“缺失值解释”几乎等于没解释，需要别的证据。`chance` 小的那个不一定就是对的，几种手滑都能解释时，看哪一种还得到摘要、t 值等其他数字的支持。没给 `chance` 的，看它能不能同时让几个数都对上。
 - 对得上，不代表数据是真的。编出来的数据也可以算得一致。
 
-方法出处和已知的误报来源见 [references/methods.md](references/methods.md)。要判断是手滑还是造假，用 `oops-or-fraud`。
+方法出处和已知的误报来源见 [stats-methods.md](stats-methods.md)。要判断是手滑还是造假，读 [verdict.md](verdict.md)。

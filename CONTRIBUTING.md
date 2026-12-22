@@ -3,7 +3,7 @@
 ## 最需要的
 
 1. **误报**：真实、正常的数据或图片被报成问题。附上能复现的最小例子，隐去可识别信息。
-2. **学科惯例**：在你的领域里很正常、外行却会当成疑点的做法。加到 [patterns.md](skills/oops-or-fraud/references/patterns.md)，附出处。
+2. **学科惯例**：在你的领域里很正常、外行却会当成疑点的做法。加到 [patterns.md](skills/paper-lie-detector/references/patterns.md)，附出处。
 3. **新检查**：要有公开发表的方法依据，说明误报来源，并带测试。
 
 ## 不接受
@@ -21,4 +21,4 @@ uv run --no-project --with numpy --with opencv-python-headless --with pypdfium2 
 
 改动检查逻辑时，两种测试都要有：该报的报出来，诚实的数据不报。
 
-改动 `SKILL.md` 时，用[示例论文](examples/demo/paper.md)跑一遍，再对照[答案](examples/demo/answers.md)。不要让 agent 看到答案。示例图片和附表由 [make_demo.py](examples/demo/make_demo.py) 生成。
+改动 `SKILL.md` 或 `references/` 时，用[示例论文](examples/demo/paper.md)跑一遍，再对照[答案](examples/demo/answers.md)。不要让 agent 看到答案。示例图片和附表由 [make_demo.py](examples/demo/make_demo.py) 生成。

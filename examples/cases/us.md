@@ -6,7 +6,7 @@ Before you read on:
 
 - The outcomes were already known, so **this is not a blind test**.
 - 🔴 means "no ordinary mistake explains this". It is not a finding of misconduct. Where one exists, it was made by the institution, and we link to it.
-- Data Colada found these problems first. We checked whether the skills find them too.
+- Data Colada found these problems first. We checked whether this skill finds them too.
 - We describe data, not people.
 
 Run the commands from the root of this repository. You need [uv](https://docs.astral.sh/uv/). The script prints its messages in Chinese; your agent will explain them in your language.
@@ -27,7 +27,7 @@ Run the commands from the root of this repository. You need [uv](https://docs.as
 
 ```bash
 curl -L https://osf.io/download/wph5v/ -o /tmp/driving.xls
-uv run --with xlrd skills/check-paper-data/scripts/check_data.py /tmp/driving.xls
+uv run --with xlrd skills/paper-lie-detector/scripts/check_data.py /tmp/driving.xls
 uv run --with xlrd examples/cases/mileage.py /tmp/driving.xls
 ```
 
@@ -72,7 +72,7 @@ The skill then tells the agent to look at the distribution of key variables. The
 
 ```bash
 curl -L "https://datacolada.org/appendix/111/data%20DAC%20Study_4%20PS.sav.csv" -o /tmp/study4.csv
-python3 skills/check-paper-data/scripts/check_data.py /tmp/study4.csv
+python3 skills/paper-lie-detector/scripts/check_data.py /tmp/study4.csv
 ```
 
 **What it found**

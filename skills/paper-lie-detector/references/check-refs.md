@@ -1,11 +1,6 @@
----
-name: check-paper-refs
-description: 核对论文的参考文献：文献是否真实存在、DOI 与标题是否一致、引用的文章是否已撤稿，也能查出 AI 编造的文献。用户给出参考文献列表、怀疑引用是假的、投稿前想核对文献时使用。Verify that cited references exist, match their DOIs and have not been retracted; catches hallucinated citations.
----
-
 # 查参考文献
 
-脚本 [scripts/check_refs.py](scripts/check_refs.py) 只需要 Python 和网络。它会把文献的标题、作者、DOI 发给 Crossref 和 doi.org；未公开的稿子先征得用户同意。
+脚本 [scripts/check_refs.py](../scripts/check_refs.py) 只需要 Python 和网络。它会把文献的标题、作者、DOI 发给 Crossref 和 doi.org；未公开的稿子先征得用户同意。
 
 ## 步骤
 
@@ -38,4 +33,4 @@ description: 核对论文的参考文献：文献是否真实存在、DOI 与标
 
 至少三个来源都查不到（Crossref 之外再查两个，其中一个要覆盖该文献的语种和类型），而且期刊那一年那一卷的目录里也没有。期刊本身都查不到，就写明这一点。报告里列出查过哪些地方。
 
-多条文献查无此文，通常是 AI 生成后没有核对。照实写现象，定级交给 `oops-or-fraud`。
+多条文献查无此文，通常是 AI 生成后没有核对。照实写现象，再按 [verdict.md](verdict.md) 定级。

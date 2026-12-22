@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
-sys.path.insert(0, str(ROOT / "skills/check-paper-data/scripts"))
+sys.path.insert(0, str(ROOT / "skills/paper-lie-detector/scripts"))
 import check_data as d  # noqa: E402
 
 

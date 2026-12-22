@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).parents[1] / "skills/check-paper-refs/scripts"))
+sys.path.insert(0, str(Path(__file__).parents[1] / "skills/paper-lie-detector/scripts"))
 import check_refs as c  # noqa: E402
 
 GRIM = {"title": ["The GRIM Test"], "subtitle": ["A Simple Technique Detects Numerous Anomalies"], "DOI": "10.1177/x", "issued": {"date-parts": [[2017]]}}

@@ -1,8 +1,3 @@
----
-name: oops-or-fraud
-description: 判断论文里的一处异常更像手滑（笔误、贴错图、标错单位）还是造假。用户已经发现论文有问题，想知道是失误还是造假、严不严重、该怎么问作者时使用。Decide whether an anomaly in a paper looks like an honest error or possible fabrication/falsification, and what evidence would settle it.
----
-
 # 是手滑，还是造假？
 
 从论文里能看出**数字和图片对不对得上**，看不出**作者当时怎么想的**。所以这里判断的是：一次普通的失误，能不能解释眼前的异常。
@@ -61,7 +56,7 @@ n 只数改变了数字或图片的错误，🟡 也算；文献格式这类不�
 
 差一条就是 🟠，同时写明**拿到什么材料能分出来**。判 🟡 也要有依据：至少一条独立证据支持那个失误解释，否则也是 🟠。
 
-典型情形怎么判，见 [references/patterns.md](references/patterns.md)。涉及举报、更正、处分，或用户问“这算不算学术不端”时，读 [references/rules.md](references/rules.md)。
+典型情形怎么判，见 [patterns.md](patterns.md)。涉及举报、更正、处分，或用户问“这算不算学术不端”时，读 [rules.md](rules.md)。
 
 ## 每条结论的写法
 

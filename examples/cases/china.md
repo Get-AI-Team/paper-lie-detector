@@ -28,7 +28,7 @@ mkdir -p /tmp/case1
 base=https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-08248-5/MediaObjects
 curl -L "$base/41586_2024_8248_MOESM7_ESM.xlsx" -o /tmp/case1/fig4.xlsx
 curl -L "$base/41586_2024_8248_MOESM13_ESM.xlsx" -o /tmp/case1/edfig6.xlsx
-uv run --with openpyxl skills/check-paper-data/scripts/check_data.py /tmp/case1/*.xlsx
+uv run --with openpyxl skills/paper-lie-detector/scripts/check_data.py /tmp/case1/*.xlsx
 ```
 
 **找到了什么**
@@ -73,7 +73,7 @@ uv run --with openpyxl skills/check-paper-data/scripts/check_data.py /tmp/case1/
 mkdir -p /tmp/case2
 base=https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-023-00715-8/MediaObjects
 curl -L "$base/43018_2023_715_MOESM10_ESM.xlsx" -o /tmp/case2/fig5.xlsx
-uv run --with openpyxl skills/check-paper-data/scripts/check_data.py /tmp/case2/fig5.xlsx
+uv run --with openpyxl skills/paper-lie-detector/scripts/check_data.py /tmp/case2/fig5.xlsx
 ```
 
 **找到了什么**

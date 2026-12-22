@@ -3,22 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paper Lie Detector: oops, or fraud? Open-source research integrity skills</title>
-<meta name="description" content="Open-source AI agent skills that check a paper’s numbers, figures, raw data and references, and separate honest errors from possible fabrication. Works with Claude Code, Codex, Cursor and Get Run.">
+<title>One skill to check for research misconduct | Paper Lie Detector</title>
+<meta name="description" content="Paper Lie Detector is one open-source skill that checks a paper’s numbers, figures, raw data and references for signs of research misconduct, and separates honest errors from possible fraud. Works with Claude Code, Codex, Cursor and Get Run.">
 <link rel="canonical" href="https://get-ai-team.github.io/paper-lie-detector/en/">
 <link rel="alternate" hreflang="zh-CN" href="https://get-ai-team.github.io/paper-lie-detector/">
 <link rel="alternate" hreflang="en" href="https://get-ai-team.github.io/paper-lie-detector/en/">
 <link rel="alternate" hreflang="x-default" href="https://get-ai-team.github.io/paper-lie-detector/en/">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Paper Lie Detector: oops, or fraud?">
-<meta property="og:description" content="Give your AI agent a research integrity check: numbers, figures, raw data and references, with honest errors kept apart from fraud.">
+<meta property="og:title" content="One skill to check for research misconduct | Paper Lie Detector">
+<meta property="og:description" content="Checks a paper’s numbers, figures, raw data and references, and separates honest errors from possible fraud.">
 <meta property="og:url" content="https://get-ai-team.github.io/paper-lie-detector/en/">
 <meta property="og:image" content="https://get-ai-team.github.io/paper-lie-detector/img/og.en.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Paper Lie Detector","alternateName":"论文测谎仪","description":"Open-source AI agent skills that check a paper’s numbers, figures, raw data and references, and separate honest errors from fraud.","codeRepository":"https://github.com/Get-AI-Team/paper-lie-detector","license":"https://opensource.org/license/mit","inLanguage":["zh-CN","en"],"sponsor":{"@type":"Organization","name":"Get Run","url":"https://get-apikey.com/"}}
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Paper Lie Detector","alternateName":"论文测谎仪","description":"One open-source AI agent skill that checks a paper’s numbers, figures, raw data and references for signs of research misconduct.","codeRepository":"https://github.com/Get-AI-Team/paper-lie-detector","license":"https://opensource.org/license/mit","inLanguage":["zh-CN","en"],"sponsor":{"@type":"Organization","name":"Get Run","url":"https://get-apikey.com/"}}
 </script>
 </head>
 <body>
@@ -33,21 +35,31 @@
 <main>
 <div class="hero">
   <div class="band"><div class="in">
-    <h1>Paper Lie Detector</h1>
+    <h1>One skill to check for research misconduct</h1>
     <p class="ask">Oops, or fraud?</p>
-    <p class="say">Open-source skills for AI agents. Give them a paper, and they check the numbers, figures, raw data and references, then tell you which problems a simple mistake explains and which it can’t.</p>
+    <p class="say">Hand it a paper. It checks the numbers, figures, raw data and references, then tells you which problems a simple mistake explains and which it can’t.</p>
     <div class="go">
       <button class="copy" type="button">Copy install prompt</button>
-      <a class="support" href="https://get-apikey.com/?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=hero-en"><picture><source srcset="../img/get-run-dark.svg" media="(prefers-color-scheme:dark)"><img src="../img/get-run.svg" width="30" height="30" alt=""></picture>Supported by Get Run</a>
+      <a class="support" href="https://get-apikey.com/?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=hero-en"><img src="../img/get-run.svg" width="30" height="30" alt="">Supported by Get Run</a>
       <p class="hint">Paste it into Claude Code, Codex, Cursor or Get Run. Your agent does the rest.</p>
     </div>
   </div></div>
   <svg id="trace" data-kind="trace" role="img" aria-label="A polygraph trace: one small blip labelled a slip, then a burst of violent swings labelled not a slip"></svg>
 </div>
 
+<section id="checks" class="band"><div class="in">
+  <h2>One paper, checked four ways</h2>
+  <ul class="four">
+    <li><h3>Numbers</h3>Can the means, SDs, percentages, p values and intervals all be true at once?</li>
+    <li><h3>Figures</h3>Were images reused, flipped, rotated, rescaled or partly cloned?</li>
+    <li><h3>Raw data</h3>Are there constant offsets, copied blocks or a broken sort order, within and across files?</li>
+    <li><h3>References</h3>Do they exist, match their DOI and remain unretracted, or did an AI invent them?</li>
+  </ul>
+</div></section>
+
 <section id="cases" class="band soft"><div class="in">
   <h2>The data give it away</h2>
-  <p class="lead">Both papers below were retracted, and their data are public. We ran these skills on them, and <a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/cases">you can too</a>. The outcomes were already known, so this shows what the skills can find. It isn’t a blind test.</p>
+  <p class="lead">Both papers below were retracted, and their data are public. We ran this skill on them, and <a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/cases">you can too</a>. The outcomes were already known, so this shows what the skill can find. It isn’t a blind test.</p>
 
   <article class="case">
     <div>
@@ -116,14 +128,12 @@
 </div></section>
 
 <section class="band soft"><div class="in two">
-  <h2>What it checks, and what it doesn’t</h2>
+  <h2>What it won’t do</h2>
   <ul class="list">
-    <li><b>Numbers</b><span>Can the means, SDs, percentages, p values and intervals all be true at once?</span></li>
-    <li><b>Figures</b><span>Images reused, flipped, rotated, rescaled or partly cloned.</span></li>
-    <li><b>Raw data</b><span>Constant offsets, copied blocks, broken sort order and mixed fonts, compared across figures and files.</span></li>
-    <li><b>References</b><span>Do they exist, match their DOI and remain unretracted, or did an AI invent them?</span></li>
-    <li><b>Not checked</b><span class="mute">Plagiarism, ghostwriting and authorship disputes.</span></li>
-    <li><b>Not decided</b><span class="mute">A paper can’t show intent. Misconduct is for institutions, journals and regulators to determine. Finding nothing doesn’t mean a paper is sound.</span></li>
+    <li><b>Decide guilt</b><span>A paper can’t show intent. Misconduct is for institutions, journals and regulators to determine.</span></li>
+    <li><b>Clear a paper</b><span>Finding nothing doesn’t mean a paper is sound.</span></li>
+    <li><b>Check authorship</b><span>It doesn’t cover plagiarism, ghostwriting or authorship disputes.</span></li>
+    <li><b>Send your text</b><span>To check references, its scripts send only titles, authors and DOIs to Crossref and doi.org. Your AI model does read the full paper, so check that your journal allows that before using it for peer review.</span></li>
   </ul>
 </div></section>
 
@@ -133,19 +143,19 @@
     <p class="lead">Copy this and send it to the AI agent you use.</p>
   </div>
   <div>
-    <div class="prompt" id="prompt">Install the Paper Lie Detector skills for me: download the 6 folders in the skills directory of https://github.com/Get-AI-Team/paper-lie-detector and put them, unchanged, in your skills directory. If any already exist, ask me before overwriting. Then tell me how to use them and ask which paper I want to check. The skills are written in Chinese; always reply to me in English.</div>
+    <div class="prompt" id="prompt">Install the Paper Lie Detector skill for me: download the skills/paper-lie-detector folder from https://github.com/Get-AI-Team/paper-lie-detector and put it, unchanged, in your skills directory. If it already exists, ask me before overwriting. Then tell me how to use it and ask which paper I want to check. The skill is written in Chinese; always reply to me in English.</div>
     <div class="go">
       <button class="copy" type="button">Copy install prompt</button>
       <a href="https://github.com/Get-AI-Team/paper-lie-detector">View on GitHub</a>
     </div>
     <p class="after">Prefer the command line? <code>npx skills add Get-AI-Team/paper-lie-detector</code></p>
-    <p class="after">No agent that runs skills yet? <a href="https://get-apikey.com/download?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=install-en">Get Run for desktop</a> can import them directly, on macOS, Windows and Linux.</p>
+    <p class="after">No agent that runs skills yet? <a href="https://get-apikey.com/download?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=install-en">Get Run for desktop</a> can import it directly, on macOS, Windows and Linux.</p>
   </div>
 </div></section>
 </main>
 
 <footer class="band"><div class="in">
-  <a class="support" href="https://get-apikey.com/?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=footer-en"><picture><source srcset="../img/get-run-dark.svg" media="(prefers-color-scheme:dark)"><img src="../img/get-run.svg" width="30" height="30" alt=""></picture>A project supported by Get Run</a>
+  <a class="support" href="https://get-apikey.com/?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=footer-en"><img src="../img/get-run.svg" width="30" height="30" alt="">A project supported by Get Run</a>
   <a href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/CONTRIBUTING.md">Contribute</a>
   <a href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/LICENSE">MIT License</a>
   <a href="../" lang="zh-CN" hreflang="zh-CN">中文</a>

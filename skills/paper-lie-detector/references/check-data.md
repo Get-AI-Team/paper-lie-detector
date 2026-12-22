@@ -1,8 +1,3 @@
----
-name: check-paper-data
-description: 检查论文的原始数据表（CSV、Excel、补充材料）有没有编造或复制的痕迹：重复行、整段重复、两组之间固定差值或倍数、小数部分相同、末位数字异常、排序被打乱、混用字体。用户给出数据文件，问数据像不像真的、有没有问题时使用。Screen raw or supplementary data tables for duplicated blocks, constant offsets and other patterns independent measurements should not have.
----
-
 # 查原始数据
 
 真实的独立测量之间不会有整齐的关系。脚本找出整齐的地方，你来判断它们该不该整齐。
@@ -37,4 +32,4 @@ description: 检查论文的原始数据表（CSV、Excel、补充材料）有�
 - 末位数字异常只能作旁证，单独出现时最多判 🟠。
 - 没有发现，不代表数据是真的。用随机数生成的假数据，大多能通过。
 
-要判断是手滑还是造假，用 `oops-or-fraud`。
+要判断是手滑还是造假，读 [verdict.md](verdict.md)。

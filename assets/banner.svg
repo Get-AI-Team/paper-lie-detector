@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" role="img" aria-label="论文测谎仪 — 是手滑，还是造假？">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" role="img" aria-label="论文测谎仪 — 一个 skill，检查学术不端">
 <rect width="1280" height="400" rx="20" fill="#F6F8F8"/>
 <g stroke="#E1E7E7" stroke-width="1"><path d="M0 196H1280"/><path d="M0 220H1280"/><path d="M0 244H1280"/><path d="M0 268H1280"/><path d="M0 292H1280"/><path d="M0 316H1280"/><path d="M0 340H1280"/><path d="M40 184V352"/><path d="M80 184V352"/><path d="M120 184V352"/><path d="M160 184V352"/><path d="M200 184V352"/><path d="M240 184V352"/><path d="M280 184V352"/><path d="M320 184V352"/><path d="M360 184V352"/><path d="M400 184V352"/><path d="M440 184V352"/><path d="M480 184V352"/><path d="M520 184V352"/><path d="M560 184V352"/><path d="M600 184V352"/><path d="M640 184V352"/><path d="M680 184V352"/><path d="M720 184V352"/><path d="M760 184V352"/><path d="M800 184V352"/><path d="M840 184V352"/><path d="M880 184V352"/><path d="M920 184V352"/><path d="M960 184V352"/><path d="M1000 184V352"/><path d="M1040 184V352"/><path d="M1080 184V352"/><path d="M1120 184V352"/><path d="M1160 184V352"/><path d="M1200 184V352"/><path d="M1240 184V352"/></g>
 <g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Segoe UI,sans-serif">
 <text x="64" y="98" font-size="58" font-weight="700" fill="#2B333B">论文测谎仪</text>
-<text x="64" y="146" font-size="28" fill="#5E6A76">是手滑，还是造假？</text>
+<text x="64" y="146" font-size="28" fill="#5E6A76">一个 skill，检查学术不端</text>
 <text x="430" y="206" font-size="22" font-weight="600" fill="#1E8C73" text-anchor="middle">手滑</text>
 <text x="945" y="180" font-size="22" font-weight="600" fill="#C9433A" text-anchor="middle">手滑解释不了</text>
 <text x="1216" y="98" font-size="20" fill="#5E6A76" text-anchor="end">by Get Run</text>

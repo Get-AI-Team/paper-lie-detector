@@ -13,7 +13,7 @@ except ImportError:
     raise unittest.SkipTest("需要 numpy 和 opencv-python-headless")
 
 ROOT = Path(__file__).parents[1]
-SCRIPT = ROOT / "skills/check-paper-images/scripts/find_duplicates.py"
+SCRIPT = ROOT / "skills/paper-lie-detector/scripts/find_duplicates.py"
 
 
 def cells(seed, size=360, n=60):

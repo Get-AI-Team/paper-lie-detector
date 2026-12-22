@@ -1,8 +1,8 @@
-<p align="center"><img src="assets/banner.svg" alt="论文测谎仪：是手滑，还是造假？" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="论文测谎仪：一个 skill，检查学术不端" width="100%"></p>
 
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a> · <a href="https://get-ai-team.github.io/paper-lie-detector/">网站</a></p>
 
-**论文测谎仪**是一套开源的 AI agent skill。给它一篇论文，它会查数字、图片、原始数据和参考文献，然后逐条告诉你：这处问题是**手滑**，还是**手滑解释不了**。
+**一个 skill，检查学术不端。** 给它一篇论文，它会查数字、图片、原始数据和参考文献，然后逐条告诉你：这处问题是**手滑**，还是**手滑解释不了**。
 
 查论文问题的工具不少，大多停在“这里有异常”。可是贴错一张图和 P 一张图，后果完全不同。这个项目想把后面这一步也做好：每条异常先当成失误去解释，解释不通才升级，并写明还差什么证据。
 
@@ -29,7 +29,7 @@
 
 ## 真实案例
 
-用同一套 skill 重跑两篇已有学校通报、也已撤稿的论文，数据和命令都公开：
+用这个 skill 重跑两篇已有学校通报、也已撤稿的论文，数据和命令都公开：
 
 - **同济大学 / *Nature***：两个不同的实验，35 个数，个个恰好差 5。
 - **南开大学 / *Nature Cancer***：两组独立的测量，8 行里有 7 行小数点后八位完全一样。
@@ -41,7 +41,7 @@
 最省事的办法，是把这段话发给你的 agent：
 
 ```
-帮我安装「论文测谎仪」skill：从 https://github.com/Get-AI-Team/paper-lie-detector 下载 skills 目录里的 6 个文件夹，原样放进你的 skill 目录。如果已有同名的，先问我再覆盖。装好后告诉我怎么用，再问我要查哪篇论文。
+帮我安装「论文测谎仪」skill：把 https://github.com/Get-AI-Team/paper-lie-detector 里的 skills/paper-lie-detector 文件夹原样下载到你的 skill 目录。如果已有同名的，先问我再覆盖。装好后告诉我怎么用，再问我要查哪篇论文。
 ```
 
 也可以自己装：
@@ -59,7 +59,7 @@
 npx skills add Get-AI-Team/paper-lie-detector
 ```
 
-**Get Run 桌面端**：把本仓库克隆到本地，在“设置 → 导入 → 技能”里选择 `skills` 文件夹，导入后在技能列表中启用。
+**Get Run 桌面端**：把本仓库克隆到本地，在“设置 → 导入 → 技能”里选择 `skills` 文件夹，导入后启用“paper-lie-detector”。
 
 需要 Python 3.10 以上。查图片和读 Excel 还需要 [uv](https://docs.astral.sh/uv/)，它会自动装依赖；查图片还要用能看图的模型。
 
@@ -72,14 +72,14 @@ npx skills add Get-AI-Team/paper-lie-detector
 - “图 2D 和图 2A 好像是同一张，这算失误还是造假？”
 - “这份参考文献里有没有 AI 编的？”
 
-| skill | 做什么 |
+只装一个 skill，查哪一项由它自己安排：
+
+| 查什么 | 具体看 |
 | --- | --- |
-| [paper-lie-detector](skills/paper-lie-detector/SKILL.md) | 总入口：安排检查、复核、出报告 |
-| [oops-or-fraud](skills/oops-or-fraud/SKILL.md) | 判断一处异常是手滑还是造假 |
-| [check-paper-stats](skills/check-paper-stats/SKILL.md) | 均值、SD、百分比、p 值、置信区间能不能同时成立 |
-| [check-paper-images](skills/check-paper-images/SKILL.md) | 图片有没有重复使用、翻转、旋转、局部复制 |
-| [check-paper-data](skills/check-paper-data/SKILL.md) | 原始数据里有没有复制的痕迹和不自然的关系 |
-| [check-paper-refs](skills/check-paper-refs/SKILL.md) | 文献是否存在、DOI 对不对、有没有撤稿 |
+| [数字](skills/paper-lie-detector/references/check-stats.md) | 均值、SD、百分比、p 值、置信区间能不能同时成立 |
+| [图片](skills/paper-lie-detector/references/check-images.md) | 有没有重复使用、翻转、旋转、局部复制 |
+| [原始数据](skills/paper-lie-detector/references/check-data.md) | 有没有复制的痕迹和不自然的关系 |
+| [参考文献](skills/paper-lie-detector/references/check-refs.md) | 是否存在、DOI 对不对、有没有撤稿 |
 
 ## 怎么区分手滑和造假
 
@@ -90,7 +90,7 @@ npx skills add Get-AI-Team/paper-lie-detector
 | 🟠 说不清 | 两种解释都站得住，写明要什么材料才能分开 |
 | 🔴 手滑解释不了 | 试过的失误解释都不成立，且有硬证据 |
 
-判断时看五个方面：要不要动手才能做到、错误是不是总帮到结论、有几处、合不合自然规律、作者怎么回应。完整步骤见 [oops-or-fraud](skills/oops-or-fraud/SKILL.md)，常见情形见[对照表](skills/oops-or-fraud/references/patterns.md)。
+判断时看五个方面：要不要动手才能做到、错误是不是总帮到结论、有几处、合不合自然规律、作者怎么回应。完整步骤见[定级方法](skills/paper-lie-detector/references/verdict.md)，常见情形见[对照表](skills/paper-lie-detector/references/patterns.md)。
 
 ## 用之前请知道
 
