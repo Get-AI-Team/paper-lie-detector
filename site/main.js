@@ -40,33 +40,57 @@
     $('#flipnote').textContent = on ? T.flipped : T.unflipped;
   };
 
-  // 首屏的测谎曲线：平稳，一次抖动，一阵剧烈波动
+  // 首屏：一排论文，扫描线经过时，指针在有问题的地方跳动
   const drawn = new WeakSet();
-  function trace(svg, W, H) {
-    const y0 = H * .56, small = W < 640;
-    const p1 = W * (small ? .24 : .31), a = W * (small ? .52 : .59), b = W * (small ? .97 : .9), k = H / 300;
-    const calm = x => 2.1 * Math.sin(x / 10) + 1.3 * Math.sin(x / 4.1);
-    const f = x => calm(x) + 50 * k * Math.exp(-(((x - p1) / 9) ** 2)) - 22 * k * Math.exp(-(((x - p1 - 21) / 9) ** 2))
-      + Math.max(0, Math.min(1, (x - a) / 60, (b - x) / 60)) * k * (78 * Math.sin(x / 6.1) * Math.sin(x / 41 + .6) + 34 * Math.sin(x / 3.7 + 1.9) * Math.cos(x / 67));
-    const seg = (x0, x1, color) => {
-      let s = '';
-      for (let x = x0; x <= x1 + 1; x += 1.5) s += `${s ? 'L' : 'M'}${x.toFixed(1)} ${(y0 - f(x)).toFixed(1)}`;
-      return add(svg, 'path', { d: s, fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+  function scan(svg, W, H, c) {
+    const small = W < 640, n = small ? 22 : W < 1100 ? 40 : 60, pitch = W / n, h = small ? 22 : 30, top = small ? 40 : 46, base = H * (small ? .68 : .7), k = H / 300;
+    const at = small ? { 4: 'err', 8: 'fab', 13: 'unc', 17: 'fal' } : { .09: 'err', .24: 'fal', .37: 'unc', .58: 'fab', .7: 'err', .84: 'fal' };
+    const flag = small ? at : Object.fromEntries(Object.entries(at).map(([x, g]) => [Math.round(x * n), g]));
+    const power = { fab: 78, fal: 50, unc: 24, err: 12 }, wide = { fab: 62, fal: 34, unc: 18, err: 12 };
+    const color = g => `var(--${g})`;
+    const f = x => {
+      let y = 1.9 * Math.sin(x / 10) + 1.2 * Math.sin(x / 4.1);
+      for (const i in flag) {
+        const g = flag[i], u = (x - (+i + .5) * pitch) / (wide[g] * (small ? .6 : 1));
+        if (Math.abs(u) < 3) y += power[g] * k * Math.exp(-u * u) * (g === 'fab' ? Math.sin(x / 4.6) * (.75 + .25 * Math.sin(x / 13)) : Math.cos((x - (+i + .5) * pitch) / 5.2));
+      }
+      return y;
     };
-    const parts = [seg(0, p1 - 24, 'var(--trace)'), seg(p1 - 24, p1 + 48, 'var(--mint)'), seg(p1 + 48, a, 'var(--trace)'), seg(a, b, 'var(--red)'), seg(b, W, 'var(--trace)')];
-    add(svg, 'text', { x: p1, y: y0 - 50 * k - 20, 'text-anchor': 'middle', style: 'fill:var(--mint)' }, T.oops);
-    add(svg, 'text', { x: (a + b) / 2, y: y0 - 104 * k - 16, 'text-anchor': 'middle', style: 'fill:var(--red)' }, T.fraud);
-    if (drawn.has(svg) || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const seg = (x0, x1, col) => {
+      let s = '';
+      for (let x = x0; x <= x1 + 1; x += 1.2) s += `${s ? 'L' : 'M'}${x.toFixed(1)} ${(base - f(x)).toFixed(1)}`;
+      return add(svg, 'path', { d: s, fill: 'none', stroke: col, 'stroke-width': 1.8, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+    };
+    const still = drawn.has(svg) || matchMedia('(prefers-reduced-motion:reduce)').matches, ms = 3600;
+    const show = (e, x, from) => still || e.animate([from, {}], { duration: 260, delay: ms * x / W, fill: 'backwards' });
+    for (let i = 0; i < n; i++) {
+      const x = i * pitch + 2, g = flag[i];
+      add(svg, 'rect', { x, y: top, width: pitch - 4, height: h, rx: 3, fill: '#e4e9ea' });
+      if (!g) continue;
+      const r = add(svg, 'rect', { x, y: top, width: pitch - 4, height: h, rx: 3, fill: color(g) });
+      show(r, x, { opacity: 0 });
+      if (c[g] && !(small && g === 'unc')) show(add(svg, 'text', { x: x + pitch / 2 - 2, y: top - 14, 'text-anchor': 'middle', style: `fill:${color(g)};font-weight:600;font-size:${small ? 13 : 15}px` }, c[g]), x, { opacity: 0 });
+      show(add(svg, 'path', { d: `M${x + pitch / 2 - 2} ${top + h + 8}V${base - power[g] * k - 10}`, stroke: color(g), 'stroke-width': 1, 'stroke-dasharray': '2 4', opacity: .55 }), x, { opacity: 0 });
+    }
+    const parts = [];
+    let x = 0;
+    for (const i of Object.keys(flag).map(Number).sort((p, q) => p - q)) {
+      const g = flag[i], m = (i + .5) * pitch, w = wide[g] * (small ? .6 : 1) * 1.7;
+      const from = Math.max(x, m - w);  // 小屏上两处波动可能挨着
+      parts.push([x, from, 'var(--trace)'], [from, m + w, color(g)]);
+      x = m + w;
+    }
+    parts.push([x, W, 'var(--trace)']);
+    const lines = parts.filter(([p, q]) => q > p).map(p => [p, seg(...p)]);
+    if (still) return;
     drawn.add(svg);
-    let at = 0;
-    const len = parts.map(p => p.getTotalLength()), all = len.reduce((x, y) => x + y);
-    parts.forEach((p, i) => {
-      const ms = 2400 * len[i] / all;
-      p.style.strokeDasharray = len[i];
-      p.animate([{ strokeDashoffset: len[i] }, { strokeDashoffset: 0 }], { duration: ms, delay: at, fill: 'backwards', easing: 'linear' })
-        .onfinish = () => { p.style.strokeDasharray = ''; };
-      at += ms;
-    });
+    for (const [[a, b], p] of lines) {
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = len;
+      p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: ms * (b - a) / W, delay: ms * a / W, fill: 'backwards', easing: 'linear' }).onfinish = () => { p.style.strokeDasharray = ''; };
+    }
+    const bar = add(svg, 'path', { d: `M0 ${top - 6}V${H}`, stroke: 'var(--ink)', 'stroke-width': 1, opacity: 0 });
+    bar.animate([{ transform: 'translateX(0)', opacity: .35 }, { transform: `translateX(${W}px)`, opacity: .35 }], { duration: ms, easing: 'linear' });
   }
 
   // 两组数处处差同一个常数
@@ -120,7 +144,7 @@
     add(svg, 'text', { x: W, y: H - 6, 'text-anchor': 'end' }, c.x);
   }
 
-  const kinds = { trace, parallel, flat, order };
+  const kinds = { scan, parallel, flat, order };
   const ro = new ResizeObserver(list => {
     for (const { target: s } of list) {
       const W = s.clientWidth, H = s.clientHeight;

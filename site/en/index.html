@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>One skill to check for research misconduct | Paper Lie Detector</title>
-<meta name="description" content="Paper Lie Detector is one open-source skill that checks a paper’s numbers, figures, raw data and references for signs of research misconduct, and separates honest errors from possible fraud. Works with Claude Code, Codex, Cursor and Get Run.">
+<title>One name, their open papers checked | Paper Lie Detector</title>
+<meta name="description" content="Paper Lie Detector: give it a researcher or an institution. It finds their open papers on arXiv, PMC and elsewhere, checks data, figures and references, compares papers with each other, and builds a report you can browse. Open source, for Claude Code, Codex, Cursor and Get Run.">
 <link rel="canonical" href="https://get-ai-team.github.io/paper-lie-detector/en/">
 <link rel="alternate" hreflang="zh-CN" href="https://get-ai-team.github.io/paper-lie-detector/">
 <link rel="alternate" hreflang="en" href="https://get-ai-team.github.io/paper-lie-detector/en/">
@@ -12,22 +12,23 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="One skill to check for research misconduct | Paper Lie Detector">
-<meta property="og:description" content="Checks a paper’s numbers, figures, raw data and references, and separates honest errors from possible fraud.">
+<meta property="og:title" content="One name, their open papers checked | Paper Lie Detector">
+<meta property="og:description" content="Finds the open papers of a researcher or institution, checks them, compares them with each other, and builds a report you can browse.">
 <meta property="og:url" content="https://get-ai-team.github.io/paper-lie-detector/en/">
 <meta property="og:image" content="https://get-ai-team.github.io/paper-lie-detector/img/og.en.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Paper Lie Detector","alternateName":"论文测谎仪","description":"One open-source AI agent skill that checks a paper’s numbers, figures, raw data and references for signs of research misconduct.","codeRepository":"https://github.com/Get-AI-Team/paper-lie-detector","license":"https://opensource.org/license/mit","inLanguage":["zh-CN","en"],"sponsor":{"@type":"Organization","name":"Get Run","url":"https://get-apikey.com/"}}
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Paper Lie Detector","alternateName":"论文测谎仪","description":"Paper Lie Detector: give it a researcher or an institution. It finds their open papers on arXiv, PMC and elsewhere, checks data, figures and references, compares papers with each other, and builds a report you can browse. Open source, for Claude Code, Codex, Cursor and Get Run.","codeRepository":"https://github.com/Get-AI-Team/paper-lie-detector","license":"https://opensource.org/license/mit","inLanguage":["zh-CN","en"],"sponsor":{"@type":"Organization","name":"Get Run","url":"https://get-apikey.com/"}}
 </script>
 </head>
 <body>
 <header class="band"><div class="in">
   <a class="mark" href="./">Paper Lie Detector</a>
+  <a class="opt" href="#report">Report</a>
   <a class="opt" href="#cases">Cases</a>
-  <a class="opt" href="#how">How it decides</a>
+  <a class="opt" href="#levels">Levels</a>
   <a href="https://github.com/Get-AI-Team/paper-lie-detector">GitHub</a>
   <a href="../" lang="zh-CN" hreflang="zh-CN">中文</a>
 </div></header>
@@ -35,31 +36,40 @@
 <main>
 <div class="hero">
   <div class="band"><div class="in">
-    <h1>One skill to check for research misconduct</h1>
-    <p class="ask">Oops, or fraud?</p>
-    <p class="say">Hand it a paper. It checks the numbers, figures, raw data and references, then tells you which problems a simple mistake explains and which it can’t.</p>
+    <h1>One name.<br>Their open papers, checked.</h1>
+    <p class="say">Give it a researcher or an institution. It finds their open papers, screens the data, figures and references for signs of misconduct, compares the papers with each other, and hands you a report you can browse paper by paper.</p>
     <div class="go">
       <button class="copy" type="button">Copy install prompt</button>
-      <a class="support" href="https://get-apikey.com/?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=hero-en"><img src="../img/get-run.svg" width="30" height="30" alt="">Supported by Get Run</a>
+      <a class="line" href="demo/">See a sample report</a>
+      <a class="support" href="https://get-apikey.com/?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=hero-en"><img src="../img/get-run.svg" width="30" height="30" alt="">A project supported by Get Run</a>
       <p class="hint">Paste it into Claude Code, Codex, Cursor or Get Run. Your agent does the rest.</p>
     </div>
   </div></div>
-  <svg id="trace" data-kind="trace" role="img" aria-label="A polygraph trace: one small blip labelled a slip, then a burst of violent swings labelled not a slip"></svg>
+  <svg id="scan" data-kind="scan" role="img" aria-label="Illustration: a row of squares stands for one researcher’s papers. As a scan line passes, a needle jumps at the papers with problems, marked suspected fabrication, suspected falsification and unresolved."></svg>
+  <p class="cap band"><span class="in">Illustration. Each square is one paper.</span></p>
 </div>
 
-<section id="checks" class="band"><div class="in">
-  <h2>One paper, checked four ways</h2>
-  <ul class="four">
-    <li><h3>Numbers</h3>Can the means, SDs, percentages, p values and intervals all be true at once?</li>
-    <li><h3>Figures</h3>Were images reused, flipped, rotated, rescaled or partly cloned?</li>
-    <li><h3>Raw data</h3>Are there constant offsets, copied blocks or a broken sort order, within and across files?</li>
-    <li><h3>References</h3>Do they exist, match their DOI and remain unretracted, or did an AI invent them?</li>
-  </ul>
+<section id="report" class="band soft"><div class="in">
+  <h2>The whole picture first, then every paper</h2>
+  <p class="lead">Start with the overall finding, then open any paper from the sidebar. Each finding says where it is, how it conflicts with the paper, which errors were ruled out, and what evidence would settle it.</p>
+  <a class="shot" href="demo/"><img src="../img/report.en.webp" width="2176" height="1616" alt="Overview page of the sample report: a list of papers on the left, and the conclusion, counts by level and a grid of papers by year on the right"></a>
+  <p class="cap"><a href="demo/">Open the sample report</a>. The person, institution, papers and data in it are all fictional.</p>
+</div></section>
+
+<section id="steps" class="band"><div class="in">
+  <h2>From one name to every paper</h2>
+  <ol class="steps">
+    <li><h3>Find the open papers</h3><p>It searches arXiv, PMC, Europe PMC, ORCID and OpenAlex, and downloads open full texts, original figures and data files. It confirms who the person is first, so that namesakes stay out.</p></li>
+    <li><h3>Check each one</h3><p>Do the data look randomly generated or copied? Are images reused? Can the statistics be reproduced? Do the references exist, and have any been retracted?</p></li>
+    <li><h3>Compare across papers</h3><p>One photo relabelled in another paper. The same run of numbers in two studies. You can’t see either by reading one paper at a time.</p></li>
+    <li><h3>Review and grade</h3><p>The scripts only produce leads. Your agent goes back to each paper, removes false alarms and writes up the rest. Retractions and corrections come from the 70,000-plus records in Retraction Watch.</p></li>
+  </ol>
+  <p class="after">Have just one paper? Give it that instead: check your own before submission, review someone else’s, or ask about a single figure or p value.</p>
 </div></section>
 
 <section id="cases" class="band soft"><div class="in">
-  <h2>The data give it away</h2>
-  <p class="lead">Both papers below were retracted, and their data are public. We ran this skill on them, and <a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/cases">you can too</a>. The outcomes were already known, so this shows what the skill can find. It isn’t a blind test.</p>
+  <h2>Fabricated data rank highest</h2>
+  <p class="lead">Real measurements are messy in familiar ways. Both papers below were retracted, and their data are public. We ran this skill on them, and <a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/cases">you can too</a>. The outcomes were already known, so this shows what the skill can find. It isn’t a blind test.</p>
 
   <article class="case">
     <div>
@@ -69,7 +79,7 @@
       <dl>
         <div><dt>Paper</dt><dd><a href="https://doi.org/10.1073/pnas.1209746109">Signing at the beginning makes ethics salient and decreases dishonest self-reports in comparison to signing at the end</a>, PNAS, 2012</dd></div>
         <div><dt>Outcome</dt><dd><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8463784/">Retracted by the editors in September 2021</a>, citing <a href="https://datacolada.org/98">evidence published by Data Colada</a>. The authors <a href="https://retractionwatch.com/2021/09/14/highly-criticized-paper-on-dishonesty-retracted/">all agreed the data appeared fraudulent</a>. Who made them up is not publicly established.</dd></div>
-        <div><dt>Verdict</dt><dd>Not a slip. No single mistake gives a flat distribution, a hard cutoff and a second font without round numbers.</dd></div>
+        <div><dt>Level</dt><dd>Suspected fabrication. No single error gives a flat distribution, a hard cutoff and a second font without round numbers.</dd></div>
       </dl>
       <a class="more" href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/examples/cases/us.md">See the full analysis</a>
     </div>
@@ -91,7 +101,7 @@
       <dl>
         <div><dt>Paper</dt><dd><a href="https://doi.org/10.1177/0956797614520714">Evil Genius? How Dishonesty Can Lead to Greater Creativity</a>, Psychological Science, 2014</dd></div>
         <div><dt>Outcome</dt><dd><a href="https://doi.org/10.1177/09567976231187595">Retracted in July 2023</a>. A Harvard Business School committee <a href="https://www.thecrimson.com/article/2024/3/15/gino-harvard-investigation-report">found one of the authors responsible for research misconduct</a>, and <a href="https://www.nbcnews.com/news/us-news/harvard-revokes-tenure-professor-famous-ethics-studies-first-time-80-y-rcna209108">Harvard revoked the author’s tenure in 2025</a>. The author denies the allegations.</dd></div>
-        <div><dt>Verdict</dt><dd>Not a slip. Random errors would fall in both groups and go both ways.</dd></div>
+        <div><dt>Level</dt><dd>Suspected falsification. Random errors would fall in both groups and go both ways.</dd></div>
       </dl>
       <a class="more" href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/examples/cases/us.md#case-2">See the full analysis</a>
     </div>
@@ -102,9 +112,16 @@
   </article>
 </div></section>
 
-<section id="how" class="band"><div class="in">
-  <h2>Assume a mistake first</h2>
-  <p class="lead">Pasting the wrong image and altering an image are very different things. Every anomaly is first tested against ordinary mistakes. It moves up only when none of them fits, and the report says what evidence is still missing.</p>
+<section id="levels" class="band"><div class="in">
+  <h2>Strict levels, with evidence for each</h2>
+  <p class="lead">Every anomaly is first tested against ordinary errors. It is marked as suspected fabrication or falsification only when no single error fits and there is hard evidence, and the report says what is still missing.</p>
+  <ol class="grades">
+    <li style="--c:var(--fab)"><h3>Suspected fabrication</h3><p>The data have features real measurement doesn’t produce. They look invented, randomly generated or derived.</p><p>Daily steps for 640 adults, spread as evenly as random numbers.</p></li>
+    <li style="--c:var(--fal)"><h3>Suspected falsification</h3><p>Real material was altered, relabelled or selectively changed.</p><p>A photo was flipped, dimmed and labelled as another animal.</p></li>
+    <li style="--c:var(--unc)"><h3>Unresolved</h3><p>More than one explanation holds, and the material can’t separate them.</p><p>p is given as .041 but works out to .074, across the line.</p></li>
+    <li style="--c:var(--err)"><h3>Honest error</h3><p>One ordinary error explains it, and independent evidence agrees.</p><p>A mean of 5.92 is impossible. The abstract says 5.29.</p></li>
+    <li style="--c:var(--ok)"><h3>Accounted for</h3><p>There is a stated reason, or it is normal practice.</p><p>Two figures share a control photo, and the legend says so.</p></li>
+  </ol>
 
   <div class="flip">
     <div class="pair">
@@ -118,22 +135,17 @@
     </div>
   </div>
 
-  <ul class="grades">
-    <li style="--c:var(--mint)"><h3>Fine</h3><p>There is a stated reason, or it’s normal practice.</p><p>Two figures share a control photo, and the legend says so.</p></li>
-    <li style="--c:var(--mint)"><h3>Slip</h3><p>One mistake explains it, and other evidence agrees.</p><p>A mean of 5.92 is impossible. The abstract says 5.29.</p></li>
-    <li style="--c:var(--amber)"><h3>Unclear</h3><p>Both readings hold up. The report says what would settle it.</p><p>p is given as .041 but works out to .074, just across the line.</p></li>
-    <li style="--c:var(--red)"><h3>Not a slip</h3><p>Every ordinary mistake was ruled out, and there is hard evidence.</p><p>A photo was flipped, dimmed and labelled as another animal.</p></li>
-  </ul>
-  <p class="mute" style="margin-top:30px;font-size:14px">The photos and examples come from a <a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/demo">demo paper</a> we made up. The images are computer-generated.</p>
+  <p class="mute" style="margin-top:30px;font-size:14px">The photos and examples come from a <a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/demo">demo paper</a> and a <a href="demo/">sample report</a> we made up. The images are computer-generated.</p>
 </div></section>
 
 <section class="band soft"><div class="in two">
   <h2>What it won’t do</h2>
   <ul class="list">
-    <li><b>Decide guilt</b><span>A paper can’t show intent. Misconduct is for institutions, journals and regulators to determine.</span></li>
-    <li><b>Clear a paper</b><span>Finding nothing doesn’t mean a paper is sound.</span></li>
+    <li><b>Decide guilt</b><span>“Suspected” describes the material. Misconduct is for institutions, journals and regulators to determine.</span></li>
+    <li><b>Grade people</b><span>Papers have several authors and don’t show who did what. There are no scores, and no rankings of researchers or institutions.</span></li>
+    <li><b>Find everything</b><span>Papers behind a paywall are only checked for retractions. Finding nothing doesn’t mean a paper is sound.</span></li>
     <li><b>Check authorship</b><span>It doesn’t cover plagiarism, ghostwriting or authorship disputes.</span></li>
-    <li><b>Send your text</b><span>To check references, its scripts send only titles, authors and DOIs to Crossref and doi.org. Your AI model does read the full paper, so check that your journal allows that before using it for peer review.</span></li>
+    <li><b>Send your files</b><span>Searches send out only names, institutions and paper IDs. Reference checks send titles, authors and DOIs. Your AI model does read the content, so check that your journal allows that before using it for peer review.</span></li>
   </ul>
 </div></section>
 
@@ -143,7 +155,7 @@
     <p class="lead">Copy this and send it to the AI agent you use.</p>
   </div>
   <div>
-    <div class="prompt" id="prompt">Install the Paper Lie Detector skill for me: download the skills/paper-lie-detector folder from https://github.com/Get-AI-Team/paper-lie-detector and put it, unchanged, in your skills directory. If it already exists, ask me before overwriting. Then tell me how to use it and ask which paper I want to check. The skill is written in Chinese; always reply to me in English.</div>
+    <div class="prompt" id="prompt">Install the Paper Lie Detector skill for me: download the skills/paper-lie-detector folder from https://github.com/Get-AI-Team/paper-lie-detector and put it, unchanged, in your skills directory. If it already exists, ask me before overwriting. Then tell me how to use it and ask which researcher, institution or paper I want to check. The skill is written in Chinese; always reply to me in English.</div>
     <div class="go">
       <button class="copy" type="button">Copy install prompt</button>
       <a href="https://github.com/Get-AI-Team/paper-lie-detector">View on GitHub</a>
@@ -167,7 +179,7 @@
 "flip":"Flip panel D","unflip":"Flip it back",
 "unflipped":"The paper says so. They do look different.",
 "flipped":"Mirrored and with the contrast restored, every cell lines up. Pasting the wrong file doesn’t flip the photo.",
-"trace":null,"oops":"a slip","fraud":"not a slip",
+"scan":{"fab": "suspected fabrication", "fal": "suspected falsification", "unc": "unresolved"},
 "flat":{"x":"miles","bins":[1356,1400,1298,1354,1324,1392,1342,1370,1313,1339]},
 "order":{"x":"43 cheaters, in file order",
 "v":[3,3,4,4,13,9,5,5,9,5,9,8,9,5,6,6,9,11,14,6,8,10,7,7,8,7,7,14,8,8,8,8,8,9,10,10,10,10,11,11,11,12,13],

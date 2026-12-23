@@ -1,68 +1,58 @@
 #!/usr/bin/env python3
-"""生成 README 横幅和网站的社交分享图（后者需要 rsvg-convert）：一条测谎曲线，先是一次小抖动（手滑），再是持续的剧烈波动（造假）。"""
+"""生成 README 横幅和网站的社交分享图（后者需要 rsvg-convert）：一排方格是一个人的论文，指针在有问题的地方跳动。"""
 import math
-import random
 import subprocess
 from pathlib import Path
 
-W, H, Y = 1280, 400, 268
-SLATE, MINT, CORAL = "#5E6A76", "#42C8A8", "#F06B62"
-rnd = random.Random(4)
+W, H, Y, TOP = 1280, 440, 352, 222
+INK, MUTE, LINE = "#14191d", "#5b6770", "#7b8790"
+FAB, FAL, UNC, ERR = "#b4231a", "#dd6b20", "#a88a12", "#3f7fa6"
+N, PITCH = 40, W / 40
+FLAGS = {4: (ERR, 10, 12), 11: (FAL, 40, 34), 18: (UNC, 20, 18), 26: (FAB, 64, 62), 34: (FAL, 40, 34)}  # 第几格: 颜色、幅度、宽度
 
 
-def trace(x0, x1, amp):
-    pts, x = [], x0
-    while x <= x1:
-        pts.append(f"{x:.1f},{Y - amp(x):.1f}")
-        x += 2
-    return " ".join(pts)
+def wave(x):
+    y = 1.9 * math.sin(x / 10) + 1.2 * math.sin(x / 4.1)
+    for i, (color, power, wide) in FLAGS.items():
+        d = x - (i + .5) * PITCH
+        y += power * math.exp(-(d / wide) ** 2) * (math.sin(x / 4.6) if color == FAB else math.cos(d / 5.2))
+    return y
 
 
-def calm(x):
-    return 2.2 * math.sin(x / 9) + 1.4 * math.sin(x / 3.7)
+def path(x0, x1, color):
+    pts = " ".join(f"{x0 + k * 1.5:.1f},{Y - wave(x0 + k * 1.5):.1f}" for k in range(int((x1 - x0) / 1.5) + 2))
+    return f'<polyline fill="none" stroke="{color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="{pts}"/>'
 
 
-def blip(x):
-    return calm(x) + 46 * math.exp(-((x - 430) / 9) ** 2) - 20 * math.exp(-((x - 452) / 9) ** 2)
-
-
-phase = [rnd.uniform(0, 6) for _ in range(4)]
-
-
-def storm(x):
-    env = min(1, (x - 760) / 50, (1130 - x) / 50)
-    return calm(x) + max(0, env) * (52 * math.sin(x / 5.2 + phase[0]) * math.sin(x / 37 + phase[1]) + 30 * math.sin(x / 3.1 + phase[2]))
-
-
-def svg(title, sub, oops, fraud):
-    line = 'fill="none" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"'
-    grid = "".join(f'<path d="M0 {y}H{W}"/>' for y in range(196, 360, 24)) + "".join(f'<path d="M{x} 184V352"/>' for x in range(40, W, 40))
-    font = 'font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Segoe UI,sans-serif"'
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{title} — {sub}">
-<rect width="{W}" height="{H}" rx="20" fill="#F6F8F8"/>
-<g stroke="#E1E7E7" stroke-width="1">{grid}</g>
-<g {font}>
-<text x="64" y="98" font-size="58" font-weight="700" fill="#2B333B">{title}</text>
-<text x="64" y="146" font-size="28" fill="{SLATE}">{sub}</text>
-<text x="430" y="206" font-size="22" font-weight="600" fill="#1E8C73" text-anchor="middle">{oops}</text>
-<text x="945" y="180" font-size="22" font-weight="600" fill="#C9433A" text-anchor="middle">{fraud}</text>
-<text x="1216" y="98" font-size="20" fill="{SLATE}" text-anchor="end">by Get Run</text>
-</g>
-<polyline {line} stroke="{SLATE}" points="{trace(0, 400, calm)}"/>
-<polyline {line} stroke="{MINT}" points="{trace(400, 480, blip)}"/>
-<polyline {line} stroke="{SLATE}" points="{trace(480, 760, calm)}"/>
-<polyline {line} stroke="{CORAL}" points="{trace(760, 1130, storm)}"/>
-<polyline {line} stroke="{SLATE}" points="{trace(1130, W, calm)}"/>
+def svg(title, sub, labels):
+    sans = 'font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,Segoe UI,sans-serif"'
+    serif = 'font-family="Songti SC,Noto Serif CJK SC,Source Serif 4,Georgia,serif"'
+    out, x = [], 0
+    for i in range(N):
+        out.append(f'<rect x="{i * PITCH + 2:.1f}" y="{TOP}" width="{PITCH - 4:.1f}" height="30" rx="3" fill="{FLAGS[i][0] if i in FLAGS else "#e4e9ea"}"/>')
+    for i, (color, power, wide) in FLAGS.items():
+        m = (i + .5) * PITCH
+        out += [path(x, m - wide * 1.7, LINE), path(m - wide * 1.7, m + wide * 1.7, color)]
+        x = m + wide * 1.7
+        if color in labels:
+            out.append(f'<text {sans} x="{m:.1f}" y="{TOP - 14}" font-size="17" font-weight="600" fill="{color}" text-anchor="middle">{labels[color]}</text>')
+    out.append(path(x, W, LINE))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{title}: {sub}">
+<rect width="{W}" height="{H}" rx="20" fill="#f5f7f7"/>
+<text {serif} x="64" y="108" font-size="60" font-weight="600" fill="{INK}">{sub}</text>
+<text {sans} x="66" y="154" font-size="24" fill="{MUTE}">{title}</text>
+<text {sans} x="1216" y="154" font-size="20" fill="{MUTE}" text-anchor="end">by Get Run</text>
+{"".join(out)}
 </svg>
 '''
 
 
 here = Path(__file__).parent
-(here / "banner.svg").write_text(svg("论文测谎仪", "一个 skill，检查学术不端", "手滑", "手滑解释不了"), encoding="utf-8")
-(here / "banner.en.svg").write_text(svg("Paper Lie Detector", "One skill to check for research misconduct", "a slip", "not a slip"), encoding="utf-8")
+(here / "banner.svg").write_text(svg("论文测谎仪", "输入一个名字，一键排查学术不端", {FAB: "疑似伪造", FAL: "疑似篡改", UNC: "存疑"}), encoding="utf-8")
+(here / "banner.en.svg").write_text(svg("Paper Lie Detector", "One name. Their open papers, checked.", {FAB: "suspected fabrication", FAL: "suspected falsification", UNC: "unresolved"}), encoding="utf-8")
 
 # 分享图 1200×630：同一幅画面，放在更高的画布中央
 for name, src in (("og.png", "banner.svg"), ("og.en.png", "banner.en.svg")):
     art = (here / src).read_text(encoding="utf-8").replace("<svg ", f'<svg y="{(672 - H) // 2}" width="{W}" height="{H}" ', 1)
-    page = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} 672"><rect width="{W}" height="672" fill="#F6F8F8"/>{art}</svg>'
+    page = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} 672"><rect width="{W}" height="672" fill="#f5f7f7"/>{art}</svg>'
     subprocess.run(["rsvg-convert", "-w", "1200", "-h", "630", "-o", str(here.parent / "site/img" / name)], input=page.encode(), check=True)

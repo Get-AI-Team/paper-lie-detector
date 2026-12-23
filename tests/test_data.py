@@ -128,6 +128,14 @@ class Data(unittest.TestCase):
         self.assertAlmostEqual(d.chi2_sf9(16.919), 0.05, places=4)  # 参考值由 scipy 算出
         self.assertAlmostEqual(d.chi2_sf9(30), 0.00043872, places=7)
 
+    def test_uniform_random(self):
+        """像随机数一样平的数据要报；钟形、偏态和按编号排列的不报。"""
+        r = self.r
+        self.assertIn("uniform_random", kinds(table(steps=[str(r.randint(0, 20000)) for _ in range(600)])))
+        for name, f in (("钟形", lambda: r.gauss(8000, 2500)), ("偏态", lambda: r.lognormvariate(9, .5))):
+            self.assertNotIn("uniform_random", kinds(table(steps=[str(round(f())) for _ in range(600)])), name)
+        self.assertNotIn("uniform_random", kinds(table(row=[str(i) for i in range(1, 601)])))
+
     def test_demo_table(self):
         with open(ROOT / "examples/demo/table_s1.csv", encoding="utf-8") as f:
             self.assertEqual(sorted(kinds(list(csv.reader(f)))), ["constant_difference", "constant_ratio"])

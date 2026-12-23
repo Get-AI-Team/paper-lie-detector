@@ -32,8 +32,8 @@ class Grim(unittest.TestCase):
         self.assertEqual(c.grim("3.5", 10)["status"], "not_testable")
 
     def test_swapped_digits_offered(self):
-        slips = c.grim("5.92", 28)["slips"]
-        self.assertIn("5.29", next(s["fits"] for s in slips if "写反" in s["slip"]))
+        errors = c.grim("5.92", 28)["honest_errors"]
+        self.assertIn("5.29", next(s["fits"] for s in errors if "写反" in s["error"]))
 
     def test_honest_integer_data_never_flagged(self):
         rnd = random.Random(3)
@@ -57,12 +57,12 @@ class Others(unittest.TestCase):
     def test_sem_labelled_as_sd(self):
         r = c.ttest("42.1", "2.4", 12, "35.3", "2.1", 12, "=0.044")
         self.assertEqual(r["status"], "inconsistent")
-        self.assertTrue(any("SEM" in s["slip"] for s in r["slips"]))
+        self.assertTrue(any("SEM" in s["error"] for s in r["honest_errors"]))
 
     def test_swapped_mean_explains_t_and_p(self):
         r = c.ttest("7.11", "1.75", 28, "5.92", "1.46", 28, "<0.001", t="4.23")
         self.assertEqual(r["status"], "inconsistent")
-        self.assertTrue(any("5.92 应为 5.29" in s["fits"] for s in r["slips"]))
+        self.assertTrue(any("5.92 应为 5.29" in s["fits"] for s in r["honest_errors"]))
         self.assertEqual(c.ttest("7.11", "1.75", 28, "5.29", "1.46", 28, "<0.001", t="4.23")["status"], "consistent")
 
     def test_ci(self):

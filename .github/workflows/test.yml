@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m unittest tests.test_stats tests.test_data tests.test_refs tests.test_repo
+      - run: python -m unittest tests.test_stats tests.test_data tests.test_refs tests.test_repo tests.test_report
   images:
     runs-on: ubuntu-latest
     steps:
@@ -24,5 +24,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install numpy opencv-python-headless pypdfium2
-      - run: python -m unittest tests.test_images
+      - run: pip install numpy opencv-python-headless pypdfium2 openpyxl xlrd
+      - run: python -m unittest tests.test_images tests.test_batch

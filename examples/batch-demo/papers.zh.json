@@ -1,0 +1,387 @@
+{
+ "name": "示例学者（虚构）",
+ "org": "虚构大学",
+ "figure": "图",
+ "table": "表",
+ "caption": "代表性荧光照片，各面板来自不同的样本。",
+ "body": "这是一篇虚构的论文，用来演示批量检查。",
+ "sources": [
+  {
+   "name": "ORCID",
+   "ok": true,
+   "count": 24
+  },
+  {
+   "name": "arXiv（姓名）",
+   "ok": true,
+   "count": 7
+  },
+  {
+   "name": "Europe PMC",
+   "ok": true,
+   "count": 21
+  },
+  {
+   "name": "OpenAlex",
+   "ok": true,
+   "count": 26
+  },
+  {
+   "name": "Retraction Watch",
+   "ok": true,
+   "count": 2
+  }
+ ],
+ "papers": [
+  {
+   "year": 2025,
+   "title": "化合物 XQ-17 长期给药的安全性观察",
+   "journal": "虚构神经科学杂志",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "images": 2,
+   "data": 1,
+   "columns": [
+    "编号",
+    "对照组",
+    "给药组"
+   ]
+  },
+  {
+   "year": 2025,
+   "title": "神经炎症影像的自监督分割",
+   "journal": "arXiv",
+   "full": true,
+   "matches": [
+    "arxiv_page"
+   ],
+   "source": "arxiv",
+   "arxiv_note": "arXiv admin note: text overlap with the author's earlier workshop paper"
+  },
+  {
+   "year": 2024,
+   "title": "可穿戴设备干预对 640 名成年人每日步数的影响",
+   "journal": "虚构临床医学",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "plant": "uniform",
+   "data": 1,
+   "columns": [
+    "编号",
+    "每日步数",
+    "体重 (kg)"
+   ],
+   "body": [
+    "每日步数由参与者佩戴的手环自动记录。"
+   ]
+  },
+  {
+   "year": 2024,
+   "title": "XQ-17 通过 NLX3 通路保护海马神经元",
+   "journal": "虚构细胞报告",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "plant": "cross_b",
+   "images": 1,
+   "captions": [
+    "A：炎症模型小鼠，XQ-17 给药 48 小时。B：炎症模型小鼠，溶剂对照。"
+   ]
+  },
+  {
+   "year": 2024,
+   "title": "老年人睡眠质量与认知功能的横断面调查",
+   "journal": "虚构临床医学",
+   "full": false,
+   "matches": [
+    "orcid"
+   ]
+  },
+  {
+   "year": 2023,
+   "title": "XQ-17 降低小鼠血清 CRP 的作用",
+   "journal": "虚构神经科学杂志",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "plant": "offset",
+   "data": 1,
+   "columns": [
+    "编号",
+    "对照组 CRP (mg/L)",
+    "给药组 CRP (mg/L)"
+   ],
+   "body": [
+    "两组小鼠相互独立，每组 24 只，每只取血一次。"
+   ]
+  },
+  {
+   "year": 2023,
+   "title": "XQ-17 对小胶质细胞活化的剂量效应",
+   "journal": "虚构细胞报告",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "plant": "shared_control",
+   "images": 2,
+   "captions": [
+    "A：对照组。B：低剂量组。",
+    "A：对照组，与图 1A 为同一张照片，两图共用对照。B：高剂量组。"
+   ]
+  },
+  {
+   "year": 2023,
+   "title": "小样本条件下的细胞计数方法",
+   "journal": "arXiv",
+   "full": true,
+   "matches": [
+    "arxiv_page"
+   ],
+   "source": "arxiv"
+  },
+  {
+   "year": 2022,
+   "title": "短期正念训练与焦虑评分",
+   "journal": "虚构临床医学",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "body": [
+    "训练组的焦虑评分下降更多，t(46) = 1.78, p = .038，双侧检验。"
+   ]
+  },
+  {
+   "year": 2022,
+   "title": "NLX3 缺失小鼠的行为表型",
+   "journal": "虚构神经科学杂志",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "images": 2,
+   "data": 1,
+   "columns": [
+    "编号",
+    "对照组",
+    "给药组"
+   ]
+  },
+  {
+   "year": 2022,
+   "title": "炎症因子检测方法的比较",
+   "journal": "虚构细胞报告",
+   "full": false,
+   "matches": [
+    "orcid"
+   ]
+  },
+  {
+   "year": 2021,
+   "title": "NLX3 在正常衰老海马中的表达",
+   "journal": "虚构神经科学杂志",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "plant": "cross_a",
+   "images": 1,
+   "captions": [
+    "正常衰老小鼠的海马。A：6 月龄。B：18 月龄，未给药。"
+   ]
+  },
+  {
+   "year": 2021,
+   "title": "社区高血压患者的随访队列",
+   "journal": "虚构临床医学",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "table": [
+    [
+     "",
+     "随访组 (n = 212)"
+    ],
+    [
+     "女性",
+     "118 (55.7)"
+    ],
+    [
+     "吸烟",
+     "47 (22.2)"
+    ],
+    [
+     "糖尿病",
+     "39 (18.4)"
+    ],
+    [
+     "冠心病",
+     "26 (12.3)"
+    ],
+    [
+     "服用利尿剂",
+     "61 (28.8)"
+    ],
+    [
+     "家族史",
+     "84 (36.9)"
+    ],
+    [
+     "独居",
+     "33 (15.6)"
+    ]
+   ]
+  },
+  {
+   "year": 2021,
+   "title": "NLX3 抑制剂的体外筛选",
+   "journal": "虚构细胞报告",
+   "full": false,
+   "matches": [
+    "orcid"
+   ],
+   "notices": [
+    {
+     "nature": "Retraction",
+     "date": "2023-06-14",
+     "reasons": [
+      "Unreliable Data",
+      "Original Data and/or Images not Provided and/or not Available"
+     ],
+     "doi": ""
+    }
+   ]
+  },
+  {
+   "year": 2020,
+   "title": "慢性应激对海马突触密度的影响",
+   "journal": "虚构神经科学杂志",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "images": 2,
+   "data": 1,
+   "columns": [
+    "编号",
+    "对照组",
+    "给药组"
+   ]
+  },
+  {
+   "year": 2020,
+   "title": "显微图像去噪的基准数据集",
+   "journal": "arXiv",
+   "full": true,
+   "matches": [
+    "arxiv_page"
+   ],
+   "source": "arxiv"
+  },
+  {
+   "year": 2020,
+   "title": "基层医院抗生素使用情况分析",
+   "journal": "虚构临床医学",
+   "full": false,
+   "matches": [
+    "orcid"
+   ]
+  },
+  {
+   "year": 2019,
+   "title": "小胶质细胞的体外培养条件优化",
+   "journal": "虚构细胞报告",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "images": 1,
+   "data": 1,
+   "columns": [
+    "编号",
+    "对照组",
+    "给药组"
+   ]
+  },
+  {
+   "year": 2019,
+   "title": "炎症模型小鼠的体重变化",
+   "journal": "虚构神经科学杂志",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "notices": [
+    {
+     "nature": "Correction",
+     "date": "2020-02-10",
+     "reasons": [
+      "Error in Text"
+     ],
+     "doi": ""
+    }
+   ]
+  },
+  {
+   "year": 2018,
+   "title": "海马切片免疫荧光染色流程",
+   "journal": "虚构神经科学杂志",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "images": 2
+  },
+  {
+   "year": 2018,
+   "title": "青少年屏幕时间与睡眠",
+   "journal": "虚构临床医学",
+   "full": false,
+   "matches": [
+    "orcid"
+   ]
+  },
+  {
+   "year": 2017,
+   "title": "NLX3 基因的克隆与表达",
+   "journal": "虚构细胞报告",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "images": 1
+  },
+  {
+   "year": 2016,
+   "title": "门诊患者的疼痛评分研究",
+   "journal": "虚构临床医学",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "data": 1,
+   "columns": [
+    "编号",
+    "对照组",
+    "给药组"
+   ]
+  },
+  {
+   "year": 2015,
+   "title": "神经炎症研究进展",
+   "journal": "虚构神经科学杂志",
+   "full": false,
+   "matches": [
+    "orcid"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "notice": "Sample report. The person, the institution, the papers, images and data are all fictional. The checks and the layout come from the real pipeline.",
+ "headline": "Of 24 papers, 2 show suspected data fabrication and 2 share one altered photo",
+ "summary": [
+  "Two data sets matter most. Daily steps for 640 adults can't be told apart from random numbers, and in a mouse study 22 of 24 pairs from two independent groups differ by exactly 3.10.",
+  "A photo labelled “normal ageing, untreated” in 2021 appears flipped and with changed contrast in a 2024 paper, labelled “inflammation model, 48 h after treatment”."
+ ],
+ "leads": {
+  "p03-1": {
+   "grade": "fabrication",
+   "title": "Daily steps for 640 adults are spread as evenly as random numbers",
+   "where": "Column “Daily steps”, source data",
+   "detail": "n = 640, range 25 to 19,957. No detectable difference from a uniform distribution (Kolmogorov–Smirnov D = 0.027, p = .75).",
+   "why": "The paper says wristbands recorded the steps. Real people cluster around several thousand a day, with fewer at either end. Here no range stands out beyond random noise, and the data stop dead at 20,000.",
+   "tried": "Trimming extreme values explains the cutoff but not the flat shape below it.\nRecruiting by step count is not mentioned, and body weight in the same file has a normal bell shape.\nWristband error would widen the distribution. It would not flatten it.",
+   "open": "The uploaded file may be simulated test data, not the data analysed.",
+   "need": "Raw exports from the wristband vendor, and the file used in the analysis."
+  },
+  "p06-1": {
+   "grade": "fabrication",
+   "title": "CRP in two independent groups of mice differs by exactly 3.10 in 22 of 24 pairs",
+   "where": "Columns “Control CRP” and “Treated CRP”, source data",
+   "detail": "In 22 of 24 rows, treated = control − 3.10, to two decimal places.",
+   "why": "The paper says the groups were independent, with one blood sample per mouse. Independent animals do not keep a fixed difference.",
+   "tried": "Selecting the wrong column would give identical values, not a gap of 3.10.\nA calibration shift would move a whole group. It would not pair the animals one to one.\nTwo samples from the same mice would contradict the methods, and the drop would still vary.",
+   "open": "The uploaded table may be an example used for planning the sample size.",
+   "need": "The analyser's raw export, animal IDs and blood sampling records."
+  },
+  "x1": {
+   "grade": "falsification",
+   "title": "One photo is labelled as different animals and treatments in two papers",
+   "where": "Figure 1 in the 2024 paper and Figure 1 in the 2021 paper",
+   "detail": "After a horizontal flip and a contrast change, the two areas match (texture correlation 0.999).",
+   "why": "The 2021 paper labels it “18 months, untreated”. The 2024 paper labels it “inflammation model, 48 h after XQ-17”.",
+   "tried": "Pasting the wrong file gives the same picture. It does not flip it or change its contrast.\nA shared control doesn't fit. Neither label is a control, and no legend mentions sharing.\nMirroring by the microscope software would affect the other panel too, and it doesn't.",
+   "open": "Someone else may have prepared the images and mixed up the source labels.",
+   "need": "The original image files for both photos, with capture times and animal IDs."
+  },
+  "p09-1": {
+   "grade": "unclear",
+   "title": "The p value does not fit the t value, and the result is no longer significant",
+   "where": "t(46) = 1.78, p = .038",
+   "detail": "The two-sided p works out to about .081.",
+   "why": "The paper reports .038 and says the test was two-sided.",
+   "tried": "A one-sided test gives about .041, which is not .038 either.",
+   "open": "Either t or p may have been copied wrongly.",
+   "need": "The statistical output, or each participant's scores."
+  },
+  "p13-1": {
+   "grade": "error",
+   "title": "The percentage for “Family history” is wrong",
+   "where": "Table 1, “Family history”",
+   "detail": "84 of 212 is 39.6%. The table says 36.9%.",
+   "why": "Two digits were swapped. The other six rows in the column are correct.",
+   "need": "A simple correction."
+  },
+  "p02-1": {
+   "grade": "cleared",
+   "title": "Text overlap with the author's own workshop paper",
+   "where": "arXiv admin note",
+   "detail": "Text overlap with an earlier paper.",
+   "why": "The overlap is with the author's own earlier workshop version. Extending a workshop paper is common practice."
+  },
+  "p07-1": {
+   "grade": "cleared",
+   "title": "Figures 1A and 2A are the same photo",
+   "where": "Figure 1 and Figure 2",
+   "detail": "The two areas are identical.",
+   "why": "The legend says both figures share one control."
+  }
+ },
+ "papers": {
+  "p14": "This paper has been retracted and has no open full text. Only the official record is quoted."
+ },
+ "together": "The two suspect data sets and the altered photo are unrelated and come from three different studies. Two of them concern the same compound, XQ-17, so later claims that depend on them should not be relied on yet. Each paper has several authors, and the papers don't show who was responsible.",
+ "next": [
+  "Ask the journals or authors for the original records. Each paper's page lists what is needed.",
+  "Until they reply, don't cite the conclusions of these three studies.",
+  "Six papers have no open full text. If you have access, add the PDFs and run the check again."
+ ]
+}

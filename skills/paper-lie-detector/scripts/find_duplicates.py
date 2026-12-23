@@ -10,6 +10,7 @@
 
 PDF 会先导出内嵌的位图。每处匹配都会生成一张对照图，必须用眼睛看过才能下结论。
 输出 JSON。likely_chart 表示匹配区域多半是坐标轴、图例或示意图，不是照片。
+texture 是只看照片纹理的相关性：接近 1 是同一张照片，接近 0 多半只是排版相似。
 transform 说明 a 要经过什么操作才能变成 b：左右翻转、旋转角度、缩放、对比度倍数（1 为没变）。
 """
 import argparse
@@ -124,10 +125,50 @@ def ncc(ga, gb, M, hull):
     return float(np.corrcoef(a, b)[0, 1]), float(sel.sum() / (h * w)), float(b.std() / a.std())
 
 
+def photo_mask(gray):
+    """照片区域为 1。文字、坐标轴和色块周围多是纯白、纯黑或完全没有起伏的像素，组图之间有长直的分隔线，都记为 0。"""
+    white, black = (gray >= 245).astype(np.uint8), (gray <= 10).astype(np.uint8)
+    still = np.zeros(gray.shape, np.float32)
+    still[:-1, :-1] = (gray[:-1, :-1] == gray[:-1, 1:]) & (gray[:-1, :-1] == gray[1:, :-1])
+    plain = ((gray >= 250) | (gray <= 3)).astype(np.float32)
+    ok = (cv2.boxFilter(plain, -1, (25, 25)) < 0.35) & (cv2.boxFilter(still, -1, (25, 25)) < 0.7)
+    lines = np.zeros(gray.shape, np.uint8)
+    for m in (white, black & ~cv2.morphologyEx(black, cv2.MORPH_OPEN, np.ones((12, 12), np.uint8))):  # 大片的黑是荧光照片的背景，不算线
+        for k in ((1, 45), (45, 1)):
+            lines |= cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones(k, np.uint8))
+    return (ok & (cv2.dilate(lines, np.ones((19, 19), np.uint8)) == 0)).astype(np.uint8)
+
+
+def texture(ga, gb, M, hull):
+    """去掉大块明暗之后，只在照片区域里再比一次。排版相同而内容不同的组图，这个值接近 0。"""
+    h, w = ga.shape
+    back = cv2.invertAffineTransform(M)
+    sel = np.zeros((h, w), np.uint8)
+    cv2.fillConvexPoly(sel, hull.astype(np.int32), 1)
+    sel = (sel & photo_mask(ga) & cv2.warpAffine(photo_mask(gb), back, (w, h), flags=cv2.INTER_NEAREST)) > 0
+    if sel.sum() < 200:
+        return 0.0
+    a, b = (cv2.GaussianBlur(x, (0, 0), 1.2) - cv2.GaussianBlur(x, (0, 0), 7) for x in (ga.astype(np.float32), cv2.warpAffine(gb, back, (w, h)).astype(np.float32)))
+    a, b = a[sel], b[sel]
+    return float(np.corrcoef(a, b)[0, 1]) if a.std() > 0.5 and b.std() > 0.5 else 0.0
+
+
 def bbox(pts, scale):
     x0, y0 = pts.min(0) / scale
     x1, y1 = pts.max(0) / scale
     return [int(x0), int(y0), int(x1), int(y1)]
+
+
+def main_cluster(pts, shape):
+    """只留聚在一起的那一大片匹配点。远处零星几个点会把比对区域撑大，拉低相似度。"""
+    r = max(8, int(0.05 * min(shape)))
+    m = np.zeros(shape, np.uint8)
+    at = pts.round().astype(int)
+    for x, y in at.tolist():
+        cv2.circle(m, (x, y), r, 1, -1)
+    label = cv2.connectedComponents(m)[1][at[:, 1].clip(0, shape[0] - 1), at[:, 0].clip(0, shape[1] - 1)]
+    keep = label == np.bincount(label).argmax()
+    return keep if keep.sum() >= MIN_INLIERS else np.ones(len(pts), bool)
 
 
 def compare(A, B, fa, fb, fb_flip):
@@ -155,6 +196,8 @@ def compare(A, B, fa, fb, fb_flip):
             if inl.sum() < MIN_INLIERS:
                 break
             s_in, d_in = src[inl], dst_real[inl]
+            near = main_cluster(s_in, A["gray"].shape)
+            s_in, d_in = s_in[near], d_in[near]
             hull = cv2.convexHull(s_in)
             corr, area, contrast = ncc(A["gray"], gb, M, hull)
             scale = math.hypot(M[0, 0], M[1, 0])
@@ -162,7 +205,7 @@ def compare(A, B, fa, fb, fb_flip):
                 rec = {"a": A["name"], "b": B["name"], "box_a": bbox(s_in, A["scale"]), "box_b": bbox(d_in, B["scale"]),
                        "transform": {"flipped": flipped, "rotation": round(math.degrees(math.atan2(M[1, 0], M[0, 0]))),
                                      "scale": round(scale * A["scale"] / B["scale"], 2), "contrast": round(contrast, 2)},
-                       "matched_points": int(inl.sum()), "similarity": round(corr, 3), "area_share_of_a": round(area, 3)}
+                       "matched_points": int(inl.sum()), "similarity": round(corr, 3), "texture": round(texture(A["gray"], gb, M, hull), 3), "area_share_of_a": round(area, 3)}
                 # 图内匹配 a→b 和 b→a 会各出现一次
                 if not any(same and f["box_a"] != rec["box_a"] and overlap(f["box_a"], rec["box_b"]) > 0.5
                            and overlap(f["box_b"], rec["box_a"]) > 0.5 for f in found):

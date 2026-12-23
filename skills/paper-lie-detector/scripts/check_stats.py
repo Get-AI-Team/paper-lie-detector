@@ -17,9 +17,9 @@
 
 输出 JSON。status 只有三种：
   consistent    对得上（不等于数据是真的）
-  inconsistent  对不上（不等于造假，见 slips）
+  inconsistent  对不上（不等于伪造，见 honest_errors）
   not_testable  这个检查在这里没有分辨力
-slips 是“一步手滑就能解释”的候选；chance 是随便一个数字也能碰巧符合该解释的概率，
+honest_errors 是“单一失误即可解释”的候选；chance 是随便一个数字也能碰巧符合该解释的概率，
 chance 越高，这个解释越没有说服力。没给 chance 的，看它能不能同时让几个数都对上。
 """
 import argparse
@@ -187,29 +187,29 @@ def swaps(s):
     return out
 
 
-def grim_slips(s, n, items):
+def grim_errors(s, n, items):
     mean, h, d, units = frac(s), half(s), decimals(s), n * items
-    slips = []
+    honest_errors = []
     near = list(range(max(1, math.ceil(n * 0.8)), n))
     ok = [k for k in near if grim_fits(mean, h, k * items)]
     if ok:
         miss = 1.0
         for k in near:
             miss *= 1 - grim_chance(d, k * items)
-        slips.append({"slip": "有缺失值，实际 n 更小", "fits": f"n={ok[-1]}" + (f" 等 {len(ok)} 个取值" if len(ok) > 1 else ""),
+        honest_errors.append({"error": "有缺失值，实际 n 更小", "fits": f"n={ok[-1]}" + (f" 等 {len(ok)} 个取值" if len(ok) > 1 else ""),
                       "chance": g(1 - miss), "verify": "查脚注、流程图或自由度里的实际 n"})
     if math.ceil(mean * units) < (mean + 2 * h) * units:
-        slips.append({"slip": "直接截断小数，没有四舍五入", "fits": s, "chance": g(grim_chance(d, units)),
+        honest_errors.append({"error": "直接截断小数，没有四舍五入", "fits": s, "chance": g(grim_chance(d, units)),
                       "verify": "看同一张表的其他数字是否也像截断"})
     sw = swaps(s)
     ok = [v for v in sw if grim_fits(frac(v), h, units)]
     if ok:
-        slips.append({"slip": "相邻数字写反", "fits": " / ".join(ok),
+        honest_errors.append({"error": "相邻数字写反", "fits": " / ".join(ok),
                       "chance": g(1 - (1 - grim_chance(d, units)) ** len(sw)), "verify": "看正文、摘要或图里有没有另一个版本"})
     if items == 1 and grim_fits(mean, h, units * 2):
-        slips.append({"slip": "量表可以打半分，或由两题平均而来", "fits": "items=2", "chance": g(grim_chance(d, units * 2)),
+        honest_errors.append({"error": "量表可以打半分，或由两题平均而来", "fits": "items=2", "chance": g(grim_chance(d, units * 2)),
                       "verify": "查方法部分的量表说明"})
-    return slips
+    return honest_errors
 
 
 def grim(mean, n, items=1, **_):
@@ -223,7 +223,7 @@ def grim(mean, n, items=1, **_):
         return result("grim", "consistent", detail=f"均值 {s} 在 n={n} 下可能出现", power=power)
     k = round(m * units)
     near = sorted({f"{float(Fr(j, units)):.{d}f}" for j in (k - 1, k, k + 1)})
-    return result("grim", "inconsistent", power=power, slips=grim_slips(s, n, items),
+    return result("grim", "inconsistent", power=power, honest_errors=grim_errors(s, n, items),
                   detail=f"数据是整数时，n={n} 算不出均值 {s}；最接近的可能值是 {'、'.join(near)}",
                   assumes="原始数据是整数（计数、Likert 题、整岁年龄）。连续测量值不适用。")
 
@@ -263,13 +263,13 @@ def grimmer(mean, sd, n, items=1, scale=None, **_):
         if width >= 2 and not scale:
             return result("grimmer", "not_testable", detail="在这个 n 和小数位数下，几乎任何 SD 都能通过")
         return result("grimmer", "consistent", detail=f"均值 {mean}、SD {sd} 在 n={n} 下没有发现矛盾")
-    slips = []
+    honest_errors = []
     if _grimmer_ok(m, hm, lo, hi, n, k, scale, n):
-        slips.append({"slip": "SD 用了总体公式（除以 n）", "fits": f"SD={sd}", "verify": "看其他组是否也只在除以 n 时成立"})
+        honest_errors.append({"error": "SD 用了总体公式（除以 n）", "fits": f"SD={sd}", "verify": "看其他组是否也只在除以 n 时成立"})
     ok = [v for v in swaps(str(sd)) if _grimmer_ok(m, hm, max(Fr(0), frac(v) - hs), frac(v) + hs, n, k, scale, n - 1)]
     if ok:
-        slips.append({"slip": "SD 相邻数字写反", "fits": " / ".join(ok), "verify": "看正文或图注里有没有另一个版本"})
-    return result("grimmer", "inconsistent", slips=slips,
+        honest_errors.append({"error": "SD 相邻数字写反", "fits": " / ".join(ok), "verify": "看正文或图注里有没有另一个版本"})
+    return result("grimmer", "inconsistent", honest_errors=honest_errors,
                   detail=f"均值 {mean} 可以，但配上 SD {sd}、n={n}" + (f"、量表 {float(scale[0]):g}–{float(scale[1]):g}" if scale else "") + " 就不可能",
                   assumes="原始数据是整数，且 SD 用 n−1 计算。")
 
@@ -281,16 +281,16 @@ def percent(pct, n, count=None, **_):
         ok = abs(Fr(int(count), n) - m) <= h
         if ok:
             return result("percent", "consistent", detail=f"{count}/{n} = {s}%")
-        slips = [{"slip": "分母不是报告的 n", "fits": f"分母 {k}", "verify": "看是否排除了缺失"}
+        honest_errors = [{"error": "分母不是报告的 n", "fits": f"分母 {k}", "verify": "看是否排除了缺失"}
                  for k in range(max(1, int(count), math.ceil(n * .8)), n) if abs(Fr(int(count), k) - m) <= h]
-        return result("percent", "inconsistent", detail=f"{count}/{n} = {100 * int(count) / n:.{decimals(s) + 1}f}%，不是 {s}%", slips=slips)
+        return result("percent", "inconsistent", detail=f"{count}/{n} = {100 * int(count) / n:.{decimals(s) + 1}f}%，不是 {s}%", honest_errors=honest_errors)
     if n >= 100 * 10 ** decimals(s):
         return result("percent", "not_testable", detail=f"n={n} 太大，{s}% 总能凑出来")
     if grim_fits(m, h, n):
         return result("percent", "consistent", detail=f"{s}% 可以是 {round(m * n)}/{n}")
     near = [k for k in range(max(1, math.ceil(n * .8)), n) if grim_fits(m, h, k)]
-    slips = [{"slip": "分母不是报告的 n（缺失或排除）", "fits": "分母 " + "、".join(map(str, near[-5:])), "verify": "找实际分母"}] if near else []
-    return result("percent", "inconsistent", detail=f"n={n} 时没有任何整数人数能得到 {s}%", slips=slips)
+    honest_errors = [{"error": "分母不是报告的 n（缺失或排除）", "fits": "分母 " + "、".join(map(str, near[-5:])), "verify": "找实际分母"}] if near else []
+    return result("percent", "inconsistent", detail=f"n={n} 时没有任何整数人数能得到 {s}%", honest_errors=honest_errors)
 
 
 # ---------- t 检验 / 置信区间 ----------
@@ -326,24 +326,24 @@ def ttest(m1, sd1, n1, m2, sd2, n2, p, t=None, **_):
         if fits(r):
             return result("ttest", "consistent", detail=f"{name} t={tlo:.2f}–{thi:.2f}，p={plo:.2g}–{phi:.2g}，与 p{op}{val} 相符")
     tlo, thi, plo, phi = runs["Student"]
-    slips = []
+    honest_errors = []
     # 标着 SD 的数字其实是 SEM：真实 SD 更大，p 会更大
     for i, name in ((0, "第一组均值"), (1, "第一组 SD"), (3, "第二组均值"), (4, "第二组 SD")):
         for alt in swaps(str(args[i])):
             new = args[:i] + (alt,) + args[i + 1:]
             if t is not None and float(frac(alt)) > 0 and any(fits(_t_range(*new, welch=w)) for w in (False, True)):
-                slips.append({"slip": f"{name}相邻数字写反", "fits": f"{args[i]} 应为 {alt}，改后 t 和 p 都对得上",
+                honest_errors.append({"error": f"{name}相邻数字写反", "fits": f"{args[i]} 应为 {alt}，改后 t 和 p 都对得上",
                               "verify": "看正文、摘要或图里有没有另一个版本"})
     for w in (False, True):
         sem = _t_range(*args, welch=w, sem=True)
         if fits(sem):
             as_sem = sem[2:]
-            slips.append({"slip": "标为 SD 的数字其实是 SEM", "fits": f"按 SEM 重算 p={as_sem[0]:.2g}–{as_sem[1]:.2g}",
+            honest_errors.append({"error": "标为 SD 的数字其实是 SEM", "fits": f"按 SEM 重算 p={as_sem[0]:.2g}–{as_sem[1]:.2g}",
                           "verify": "看其他表格的 SD 量级、图中误差线说明"})
             break
     if p_matches(op, val, plo / 2, phi / 2):
-        slips.append({"slip": "用了单侧检验但没写", "fits": f"单侧 p={plo / 2:.2g}–{phi / 2:.2g}", "verify": "查统计方法；事后改单侧不是手滑"})
-    return result("ttest", "inconsistent", decision_flip=compare_p(op, val, plo, phi)[1] or None, slips=slips,
+        honest_errors.append({"error": "用了单侧检验但没写", "fits": f"单侧 p={plo / 2:.2g}–{phi / 2:.2g}", "verify": "查统计方法；事后改单侧不属于一般差错"})
+    return result("ttest", "inconsistent", decision_flip=compare_p(op, val, plo, phi)[1] or None, honest_errors=honest_errors,
                   detail=f"按均值/SD/n 重算 t={tlo:.2f}–{thi:.2f}，p={plo:.2g}–{phi:.2g}，论文写 " + (f"t={t}，" if t is not None else "") + f"p{op}{val}",
                   assumes="两组独立样本、未做校正。配对设计、协变量调整、多重比较校正或非参数检验会得到不同的 p。")
 
@@ -360,7 +360,7 @@ def ci(est, lo, hi, p=None, kind="diff", **_):
             return x
     if not a - ha <= e + he or not e - he <= b + hb:
         return result("ci", "inconsistent", detail=f"点估计 {est} 不在区间 [{lo}, {hi}] 内",
-                      slips=[{"slip": "抄错一个数或正负号", "fits": "", "verify": "对照正文、摘要和森林图"}])
+                      honest_errors=[{"error": "抄错一个数或正负号", "fits": "", "verify": "对照正文、摘要和森林图"}])
     mid_lo, mid_hi = (f(a - ha) + f(b - hb)) / 2, (f(a + ha) + f(b + hb)) / 2
     problems = []
     if f(e + he) < mid_lo or f(e - he) > mid_hi:
@@ -414,13 +414,13 @@ def check_text(raw):
             op = {"≤": "<", "≥": ">"}.get(op, op)
             lo, hi = p_range(kind, [float(x) for x in dfs], stat)
             ok, flip = compare_p(op, val, lo, hi)
-            slips = []
+            honest_errors = []
             if not ok and kind in "trz" and p_matches(op, val, lo / 2, hi / 2):
-                slips.append({"slip": "单侧检验没有说明", "fits": f"单侧 p={lo / 2:.3g}–{hi / 2:.3g}", "verify": "查统计方法"})
+                honest_errors.append({"error": "单侧检验没有说明", "fits": f"单侧 p={lo / 2:.3g}–{hi / 2:.3g}", "verify": "查统计方法"})
             if not ok and op == "=" and p_matches("<", val, lo, hi):
-                slips.append({"slip": "把“<”写成了“=”", "fits": f"p<{val}", "verify": "看其他 p 值的写法"})
+                honest_errors.append({"error": "把“<”写成了“=”", "fits": f"p<{val}", "verify": "看其他 p 值的写法"})
             out.append((m.start(), result("text", "consistent" if ok else "inconsistent", loc=m[0].strip(),
-                                          detail=f"重算 p={lo:.3g}–{hi:.3g}", decision_flip=flip or None, slips=slips)))
+                                          detail=f"重算 p={lo:.3g}–{hi:.3g}", decision_flip=flip or None, honest_errors=honest_errors)))
     return [r for _, r in sorted(out, key=lambda x: x[0])]
 
 

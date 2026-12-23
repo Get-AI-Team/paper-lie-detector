@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>一个 skill 检查学术不端｜论文测谎仪</title>
-<meta name="description" content="论文测谎仪：一个开源 skill 检查学术不端。查论文的数字、图片、原始数据和参考文献，逐条区分是失误还是可能造假。支持 Claude Code、Codex、Cursor 和 Get Run。">
+<title>输入一个名字，一键排查学术不端｜论文测谎仪</title>
+<meta name="description" content="论文测谎仪：输入学者或机构的名字，自动从 arXiv、PMC 等处找出公开论文，批量检查数据、图片和参考文献，跨论文比对，生成可逐篇查看的报告。开源，支持 Claude Code、Codex、Cursor 和 Get Run。">
 <link rel="canonical" href="https://get-ai-team.github.io/paper-lie-detector/">
 <link rel="alternate" hreflang="zh-CN" href="https://get-ai-team.github.io/paper-lie-detector/">
 <link rel="alternate" hreflang="en" href="https://get-ai-team.github.io/paper-lie-detector/en/">
@@ -12,22 +12,23 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="一个 skill 检查学术不端｜论文测谎仪">
-<meta property="og:description" content="查论文的数字、图片、原始数据和参考文献，逐条区分是手滑还是可能造假。">
+<meta property="og:title" content="输入一个名字，一键排查学术不端｜论文测谎仪">
+<meta property="og:description" content="自动找出一位学者或一个机构的公开论文，批量检查，跨论文比对，生成一份可逐篇查看的报告。">
 <meta property="og:url" content="https://get-ai-team.github.io/paper-lie-detector/">
 <meta property="og:image" content="https://get-ai-team.github.io/paper-lie-detector/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"论文测谎仪","alternateName":"Paper Lie Detector","description":"一个检查学术不端的开源 AI agent skill：查论文的数字、图片、原始数据和参考文献，区分失误和可能的造假。","codeRepository":"https://github.com/Get-AI-Team/paper-lie-detector","license":"https://opensource.org/license/mit","inLanguage":["zh-CN","en"],"sponsor":{"@type":"Organization","name":"Get Run","url":"https://get-apikey.com/"}}
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"论文测谎仪","alternateName":"Paper Lie Detector","description":"论文测谎仪：输入学者或机构的名字，自动从 arXiv、PMC 等处找出公开论文，批量检查数据、图片和参考文献，跨论文比对，生成可逐篇查看的报告。开源，支持 Claude Code、Codex、Cursor 和 Get Run。","codeRepository":"https://github.com/Get-AI-Team/paper-lie-detector","license":"https://opensource.org/license/mit","inLanguage":["zh-CN","en"],"sponsor":{"@type":"Organization","name":"Get Run","url":"https://get-apikey.com/"}}
 </script>
 </head>
 <body>
 <header class="band"><div class="in">
   <a class="mark" href="./">论文测谎仪</a>
+  <a class="opt" href="#report">报告</a>
   <a class="opt" href="#cases">案例</a>
-  <a class="opt" href="#how">怎么分</a>
+  <a class="opt" href="#levels">定级</a>
   <a href="https://github.com/Get-AI-Team/paper-lie-detector">GitHub</a>
   <a href="en/" lang="en" hreflang="en">English</a>
 </div></header>
@@ -35,31 +36,40 @@
 <main>
 <div class="hero">
   <div class="band"><div class="in">
-    <h1>一个 skill，<br>检查学术不端</h1>
-    <p class="ask">是手滑，还是造假？</p>
-    <p class="say">把论文交给它，数字、图片、原始数据和参考文献都会查一遍，再逐条告诉你：哪些一次失误就能解释，哪些解释不了。</p>
+    <h1>输入一个名字，<br>一键排查学术不端</h1>
+    <p class="say">学者或机构都可以。它会自动找出公开论文，逐篇检查数据、图片和参考文献，再把不同论文放在一起比对，最后交给你一份可以逐篇查看的报告。</p>
     <div class="go">
       <button class="copy" type="button">复制安装 prompt</button>
+      <a class="line" href="demo/">看示例报告</a>
       <a class="support" href="https://get-apikey.com/?utm_source=paper-lie-detector&amp;utm_medium=site&amp;utm_content=hero"><img src="img/get-run.svg" width="30" height="30" alt="">Get Run 支持的项目</a>
       <p class="hint">粘贴给 Claude Code、Codex、Cursor 或 Get Run，它会自己装好。</p>
     </div>
   </div></div>
-  <svg id="trace" data-kind="trace" role="img" aria-label="一条测谎曲线：先是一次小抖动，标着手滑；后面是一阵剧烈波动，标着手滑解释不了"></svg>
+  <svg id="scan" data-kind="scan" role="img" aria-label="示意图：一排方格代表一位学者的论文，扫描线经过时，指针在有问题的论文处跳动，标出疑似伪造、疑似篡改和存疑"></svg>
+  <p class="cap band"><span class="in">示意图，每一格是一篇论文。</span></p>
 </div>
 
-<section id="checks" class="band"><div class="in">
-  <h2>一篇论文，四处都查</h2>
-  <ul class="four">
-    <li><h3>数字</h3>均值、标准差、百分比、p 值、置信区间，能不能同时成立。</li>
-    <li><h3>图片</h3>有没有重复使用、翻转、旋转、缩放，或局部复制。</li>
-    <li><h3>原始数据</h3>有没有固定差值、整段重复、排序错位，跨图、跨文件一起比。</li>
-    <li><h3>参考文献</h3>是否存在，DOI 对不对，有没有撤稿，是不是 AI 编的。</li>
-  </ul>
+<section id="report" class="band soft"><div class="in">
+  <h2>一份报告，先总后分</h2>
+  <p class="lead">先看整体结论，再从左侧导航点开每一篇。每条发现都写明位置、与原文的矛盾、已排除的差错，以及核实需要什么材料。</p>
+  <a class="shot" href="demo/"><img src="img/report.zh.webp" width="2176" height="1616" alt="示例报告的概览页：左侧是论文导航，右侧是结论、各等级的篇数和按年份排列的论文方格"></a>
+  <p class="cap"><a href="demo/">打开示例报告</a>。其中的人物、机构、论文和数据全部虚构。</p>
+</div></section>
+
+<section id="steps" class="band"><div class="in">
+  <h2>从一个名字，到每一篇论文</h2>
+  <ol class="steps">
+    <li><h3>找出公开论文</h3><p>检索 arXiv、PMC、Europe PMC、ORCID 和 OpenAlex，下载开放的全文、原图和数据表。先确认身份，再开始检查，避免混入同名的人。</p></li>
+    <li><h3>逐篇检查</h3><p>数据有没有随机生成或复制的痕迹，图片有没有重复使用，统计结果能不能重算出来，参考文献是否存在、是否撤稿。</p></li>
+    <li><h3>跨论文比对</h3><p>同一张照片换了标签用在另一篇论文里，两项研究的表格里出现同一段数字。只看一篇时，这些都发现不了。</p></li>
+    <li><h3>复核并定级</h3><p>程序给出的只是线索。agent 回到原文逐条复核，剔除误报，再写进报告。撤稿和更正直接引用 Retraction Watch 的 7 万多条记录。</p></li>
+  </ol>
+  <p class="after">手里只有一篇论文，也可以直接交给它查：投稿前自查、审稿，或者核对一张图、一个 p 值。</p>
 </div></section>
 
 <section id="cases" class="band soft"><div class="in">
-  <h2>数据自己会露馅</h2>
-  <p class="lead">下面两个案例都有学校通报和期刊撤稿，原始数据也都公开。我们用这个 skill 重新跑了一遍，你也可以<a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/cases">自己重跑</a>。结论早已公布，所以这里看的是它能找到什么，不是盲测成绩。</p>
+  <h2>数据伪造，列为最高级别的怀疑</h2>
+  <p class="lead">独立的测量之间，不会有整齐的关系。下面两个案例都有学校通报和期刊撤稿，原始数据也都公开。我们用这个 skill 重新跑了一遍，你也可以<a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/cases">自己重跑</a>。结论早已公布，所以这里看的是它能找到什么，不是盲测成绩。</p>
 
   <article class="case">
     <div>
@@ -69,7 +79,7 @@
       <dl>
         <div><dt>论文</dt><dd><a href="https://www.nature.com/articles/s41586-024-08248-5">Human HDAC6 senses valine abundancy to regulate DNA damage</a>，Nature，2025</dd></div>
         <div><dt>官方结论</dt><dd><a href="https://finance.sina.com.cn/roll/2026-05-06/doc-inhwyiyc8989642.shtml">同济大学通报</a>：10 张图表的细胞数没有“进行客观计数，存在学术不端行为”；另有 3 张图片重复，“存在误用情况”。<a href="https://www.nature.com/articles/s41586-026-10942-5">Nature 于 2026 年 7 月撤稿</a>，有 5 位作者不同意。</dd></div>
-        <div><dt>skill 判定</dt><dd>手滑解释不了。贴错一列只会得到相同的数，不会整列多出 5。</dd></div>
+        <div><dt>工具定级</dt><dd>疑似伪造。选错一列只会得到相同的数，不会整列多出 5。</dd></div>
       </dl>
       <a class="more" href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/examples/cases/china.md">看完整过程</a>
     </div>
@@ -86,7 +96,7 @@
       <dl>
         <div><dt>论文</dt><dd><a href="https://www.nature.com/articles/s43018-023-00715-8">Targeted activation of ferroptosis in colorectal cancer via LGR4 targeting overcomes acquired drug resistance</a>，Nature Cancer，2024</dd></div>
         <div><dt>官方结论</dt><dd><a href="https://www.news.cn/politics/20260530/4f8721fb49ec484993d06c390032d971/c.html">南开大学通报</a>：11 张图表的部分数据“由估算完成”，2 张重复使用数据，1 张粘贴错误，“存在学术不端行为”。<a href="https://www.nature.com/articles/s43018-026-01224-0">Nature Cancer 于 2026 年 7 月撤稿</a>。作者承认改动过数据，包括套用数据模板；有 16 位作者不同意撤稿。</dd></div>
-        <div><dt>skill 判定</dt><dd>手滑解释不了。复制错了，整数部分也会一起被复制过来。</dd></div>
+        <div><dt>工具定级</dt><dd>疑似伪造。若是复制错误，整数部分也会一起被复制过来。</dd></div>
       </dl>
       <a class="more" href="https://github.com/Get-AI-Team/paper-lie-detector/blob/main/examples/cases/china.md#案例二">看完整过程</a>
     </div>
@@ -109,9 +119,16 @@
   </article>
 </div></section>
 
-<section id="how" class="band"><div class="in">
-  <h2>先当它是失误，解释不通再升级</h2>
-  <p class="lead">贴错一张图，和改过一张图，后果完全不同。每条异常都先找最普通的失误去解释，找不到才往上判，并写明还差什么证据。</p>
+<section id="levels" class="band"><div class="in">
+  <h2>严格定级，逐条举证</h2>
+  <p class="lead">每条异常都先用单一操作失误去解释。解释不通、又有硬证据，才列为疑似伪造或疑似篡改，并写明还缺什么材料。</p>
+  <ol class="grades">
+    <li style="--c:var(--fab)"><h3>疑似伪造</h3><p>数据特征与真实测量不相容，指向编造、随机生成或由别的数据推算。</p><p>640 人的每日步数，像随机数一样均匀分布。</p></li>
+    <li style="--c:var(--fal)"><h3>疑似篡改</h3><p>真实材料被改动、挪用或有方向地取舍，单一失误无法解释。</p><p>照片翻转、调暗之后，标成另一只动物。</p></li>
+    <li style="--c:var(--unc)"><h3>存疑</h3><p>多种解释均成立，现有材料不足以区分。</p><p>p 写成 .041，重算是 .074，跨过了显著线。</p></li>
+    <li style="--c:var(--err)"><h3>一般差错</h3><p>单一操作失误即可解释，并有独立证据支持。</p><p>均值 5.92 算不出来，摘要里写的是 5.29。</p></li>
+    <li style="--c:var(--ok)"><h3>可合理解释</h3><p>有写明的，或学科通行的理由。</p><p>两张图共用对照，图注里已经写明。</p></li>
+  </ol>
 
   <div class="flip">
     <div class="pair">
@@ -125,22 +142,17 @@
     </div>
   </div>
 
-  <ul class="grades">
-    <li style="--c:var(--mint)"><h3>正常</h3><p>有写明的，或行业通行的理由。</p><p>两张图共用一张对照照片，图注里写了。</p></li>
-    <li style="--c:var(--mint)"><h3>手滑</h3><p>一步失误就能解释，还有别的证据支持。</p><p>均值 5.92 算不出来，摘要里写的是 5.29。</p></li>
-    <li style="--c:var(--amber)"><h3>说不清</h3><p>两种解释都站得住，写明要什么材料才能定。</p><p>p 写成 .041，重算是 .074，恰好跨过了显著线。</p></li>
-    <li style="--c:var(--red)"><h3>手滑解释不了</h3><p>试过的失误解释都不成立，而且有硬证据。</p><p>照片翻转、调暗之后，标成另一只动物。</p></li>
-  </ul>
-  <p class="mute" style="margin-top:30px;font-size:14px">照片和例子来自我们自编的<a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/demo">演示论文</a>，图片由程序合成。</p>
+  <p class="mute" style="margin-top:30px;font-size:14px">照片和例子来自我们自编的<a href="https://github.com/Get-AI-Team/paper-lie-detector/tree/main/examples/demo">演示论文</a>和<a href="demo/">示例报告</a>，图片由程序合成。</p>
 </div></section>
 
 <section class="band soft"><div class="in two">
-  <h2>它不做什么</h2>
+  <h2>使用边界</h2>
   <ul class="list">
-    <li><b>不认定</b><span>论文里看不出人的动机。是否构成学术不端，由学校、期刊和主管部门认定。</span></li>
-    <li><b>不打包票</b><span>没查出问题，不等于论文没问题。</span></li>
+    <li><b>不作认定</b><span>“疑似”是对材料的判断。是否构成学术不端，由学校、期刊和主管部门调查认定。</span></li>
+    <li><b>不给人定级</b><span>一篇论文有多位作者，从论文里看不出是谁造成的。报告不打分，也不给学者和机构排名。</span></li>
+    <li><b>不保证查全</b><span>付费墙后的论文只能查撤稿记录。没有发现问题，不等于论文没有问题。</span></li>
     <li><b>不查</b><span>抄袭、代写、署名争议。</span></li>
-    <li><b>不外传正文</b><span>查文献时，脚本只把参考文献的标题、作者和 DOI 发给 Crossref 和 doi.org。你用的 AI 模型会读到全文，审稿前请确认期刊允许。</span></li>
+    <li><b>不外传</b><span>脚本不上传你的文件，检索时只发出姓名、机构名和论文编号，查文献时会发出参考文献的标题、作者和 DOI。你用的 AI 模型会读到内容，审稿前请确认期刊允许。</span></li>
   </ul>
 </div></section>
 
@@ -150,7 +162,7 @@
     <p class="lead">复制这段话，发给你在用的 AI agent。</p>
   </div>
   <div>
-    <div class="prompt" id="prompt">帮我安装「论文测谎仪」skill：把 https://github.com/Get-AI-Team/paper-lie-detector 里的 skills/paper-lie-detector 文件夹原样下载到你的 skill 目录。如果已有同名的，先问我再覆盖。装好后告诉我怎么用，再问我要查哪篇论文。</div>
+    <div class="prompt" id="prompt">帮我安装「论文测谎仪」skill：把 https://github.com/Get-AI-Team/paper-lie-detector 里的 skills/paper-lie-detector 文件夹原样下载到你的 skill 目录。如果已有同名的，先问我再覆盖。装好后告诉我怎么用，再问我要查哪位学者、哪个机构，还是哪篇论文。</div>
     <div class="go">
       <button class="copy" type="button">复制安装 prompt</button>
       <a href="https://github.com/Get-AI-Team/paper-lie-detector">在 GitHub 上查看</a>
@@ -174,7 +186,7 @@
 "flip":"把图 D 翻过来","unflip":"翻回去",
 "unflipped":"论文说是。看起来也确实不一样。",
 "flipped":"左右翻转、调回对比度之后，每个细胞都对得上。贴错文件，不会顺手把照片翻过来。",
-"trace":null,"oops":"手滑","fraud":"手滑解释不了",
+"scan":{"fab": "疑似伪造", "fal": "疑似篡改", "unc": "存疑"},
 "parallel":{"note":"差 5","x":"35 个数，按表格顺序",
 "a":[13,42.3,14.1,12.9,13.7,9.6,11.1,13.3,14.7,13.9,16.4,18.4,17.4,16.05,23.85,23.25,12.9,8.4,10.2,13.35,26.88,23.52,20.3,17.5,18.2,16.7,17.4,18.3,20.4,23.8,20.5,26.3,25.2,27.48,26.04],
 "b":[18,47.3,19.1,17.9,18.7,14.6,16.1,18.3,19.7,18.9,21.4,23.4,22.4,21.05,28.85,28.25,17.9,13.4,15.2,18.35,31.88,28.52,25.3,22.5,23.2,21.7,22.4,23.3,25.4,28.8,25.5,31.3,30.2,32.48,31.04]}}

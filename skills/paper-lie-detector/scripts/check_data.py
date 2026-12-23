@@ -45,6 +45,7 @@ INNOCENT = {
     "last_digit": ["仪器读数只能取 0/5 或偶数", "人手填写时习惯取整", "单位换算或四舍五入后的数据", "数值范围太窄"],
     "round_numbers": ["一列是人手填的，另一列由系统或仪器记录", "两次采集的填写要求不同"],
     "sort_break": ["分批录入，后补的记录插在了中间", "按别的列排过序", "编号本来就不要求连续"],
+    "uniform_random": ["论文写明是模拟、随机分配或等距设计的变量", "坐标、角度、相位、时刻、百分位这类本来就均匀的量", "按配额在各区间抽取了同样多的样本", "入选标准把取值范围卡得很窄"],
     "duplicate_id": ["同一对象有多条记录", "编号录入错误"],
     "mixed_font": ["数据来自几个人或几个文件，合并时保留了原格式", "为了标注而手动改过字体"],
 }
@@ -209,6 +210,12 @@ def aligned(a, b):
     return None
 
 
+def sample(x, y):
+    """前 8 对数，原样写出来。"""
+    show = lambda v: f"{v / 10 ** MAX_DEC:.{MAX_DEC}f}".rstrip("0").rstrip(".")
+    return [[show(p), show(q)] for p, q in zip(x[:8], y[:8])]
+
+
 def relations(bs, derived):
     use = [b for b in bs if b.rich and len(b.v) >= MIN_ROWS]
     log_pairs = math.log10(max(1, len(use) * (len(use) - 1) / 2))
@@ -235,7 +242,7 @@ def relations(bs, derived):
                 if chance < math.log10(MAX_CHANCE):
                     if k >= 0.8 * n:
                         derived.add(b)
-                    yield found("constant_difference", where, f"{k}/{n} 行的差都是 {diff / unit:g}", chance,
+                    yield found("constant_difference", where, f"{k}/{n} 行的差都是 {diff / unit:g}", chance, pairs=sample(x, y),
                                 exception_rows=[r for r, p, q in zip(rows, x, y) if q - p != diff][:30])
                     continue
         pairs = [(p, q, r) for p, q, r in zip(x, y, rows) if p and q]
@@ -248,7 +255,7 @@ def relations(bs, derived):
             if len(fit) >= 0.8 * len(pairs) and spread > 40 * tol and ratio != 1:
                 derived.add(b)
                 chance = log_pairs + log10_tail(len(fit), len(pairs), min(1, 4 * tol / spread))
-                yield found("constant_ratio", where, f"{len(fit)}/{len(pairs)} 行的比值都约为 {ratio:.5g}", chance,
+                yield found("constant_ratio", where, f"{len(fit)}/{len(pairs)} 行的比值都约为 {ratio:.5g}", chance, pairs=sample(x, y),
                             exception_rows=[r for *_, r in pairs if r not in fit][:30])
                 continue
         if min(a.dec, b.dec) >= 1:
@@ -260,7 +267,7 @@ def relations(bs, derived):
                 chance = log_pairs + log10_tail(len(same), n, base)
                 if chance < math.log10(MAX_CHANCE) and kinds >= 4 and base < 0.3:
                     yield found("same_decimals", where, f"{len(same)}/{n} 行小数部分相同、整数部分不同（随机情况约 {n * base:.1f} 行）",
-                                chance, rows=same[:30])
+                                chance, pairs=sample(x, y), rows=same[:30])
 
 
 def repeated_runs(bs):
@@ -408,6 +415,48 @@ def misplaced(v):
     return [i for i in range(len(v)) if i not in keep]
 
 
+def ks_uniform(v):
+    """和均匀分布比。最小值和最大值只用来定范围，不参与检验。返回（D, p）。"""
+    v = sorted(v)
+    lo, span, v = v[0], v[-1] - v[0], v[1:-1]
+    n = len(v)
+    d = max(max((i + 1) / n - (x - lo) / span, (x - lo) / span - i / n) for i, x in enumerate(v))
+    t = (math.sqrt(n) + 0.12 + 0.11 / math.sqrt(n)) * d
+    return d, min(1.0, max(0.0, 2 * sum((-1) ** (k - 1) * math.exp(-2 * k * k * t * t) for k in range(1, 101)))) if t > 0.2 else 1.0
+
+
+def uniform_random(bs):
+    """一列数，或同一张表里相邻两列的差，和均匀分布的随机数没有区别。真实的量很少这样。"""
+    unit = 10 ** MAX_DEC
+
+    def looks(v):
+        if len(v) < 200 or len(set(v)) < 0.6 * len(v) or sum(q > p for p, q in zip(v, v[1:])) > 0.9 * len(v) or sum(q < p for p, q in zip(v, v[1:])) > 0.9 * len(v):
+            return None
+        d, p = ks_uniform(v)
+        lo, hi = min(v), max(v)
+        bins = Counter(min(19, 20 * (x - lo) // (hi - lo)) for x in v)
+        return (len(v), lo / unit, hi / unit, d, p, [bins[k] for k in range(20)]) if p > 0.05 else None
+
+    def say(where, got):
+        n, lo, hi, d, p, bins = got
+        return found("uniform_random", where, f"n={n}，在 {lo:g} 到 {hi:g} 之间，和均匀分布的随机数没有区别（KS 检验 D={d:.3f}，p={p:.2f}）：没有集中的区间，到两端突然截断", n=n, range=[lo, hi], bins=bins, _rank=-1000.0)
+    flat = set()
+    for b in bs:
+        if not is_index(b) and (got := looks(b.v)):
+            flat.add(id(b))
+            yield say(b.where, got)
+    tables = defaultdict(list)
+    for b in bs:
+        if len(b.v) >= 200 and id(b) not in flat and not is_index(b):
+            tables[b.table].append(b)
+    for group in tables.values():
+        for i, a in enumerate(group):
+            for b in group[i + 1:i + 3]:
+                rows = [r for r in a.rows if r in b.at]
+                if len(rows) >= 200 and (got := looks([b.at[r] - a.at[r] for r in rows])):
+                    yield say(f"{b.where} 减去 {a.where}", got)
+
+
 def sort_breaks(bs):
     """整张表按某列排好了序，却有零星几行错位。也看先按分组列、再按这一列排序的情况。"""
     for b in bs:
@@ -459,7 +508,7 @@ def scan(tables):
     out = list(relations(bs, derived))
     out += duplicate_rows(bs, derived)
     out += mixed_fonts(bs, fonts)
-    for fn in (repeated_runs, arithmetic_runs, last_digit, round_numbers, sort_breaks):
+    for fn in (uniform_random, repeated_runs, arithmetic_runs, last_digit, round_numbers, sort_breaks):
         out += fn(bs)
     out.sort(key=lambda f: f.pop("_rank", -3.0))
     return bs, out

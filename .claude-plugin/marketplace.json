@@ -6,7 +6,7 @@
     {
       "name": "paper-lie-detector",
       "source": "./",
-      "description": "论文测谎仪，一个 skill 检查学术不端：查论文的数字、图片、原始数据和参考文献，区分手滑和造假。"
+      "description": "论文测谎仪：输入学者或机构的名字，批量检查其公开论文，跨论文比对，生成 HTML 报告；也能查单篇。"
     }
   ]
 }

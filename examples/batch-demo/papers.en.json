@@ -1,0 +1,387 @@
+{
+ "name": "Sample Scholar (fictional)",
+ "org": "Fictional University",
+ "figure": "Figure",
+ "table": "Table",
+ "caption": "Representative fluorescence images. Each panel comes from a different sample.",
+ "body": "This is a fictional paper, made to demonstrate the batch check.",
+ "sources": [
+  {
+   "name": "ORCID",
+   "ok": true,
+   "count": 24
+  },
+  {
+   "name": "arXiv (name)",
+   "ok": true,
+   "count": 7
+  },
+  {
+   "name": "Europe PMC",
+   "ok": true,
+   "count": 21
+  },
+  {
+   "name": "OpenAlex",
+   "ok": true,
+   "count": 26
+  },
+  {
+   "name": "Retraction Watch",
+   "ok": true,
+   "count": 2
+  }
+ ],
+ "papers": [
+  {
+   "year": 2025,
+   "title": "Long-term safety of compound XQ-17",
+   "journal": "Fictional Journal of Neuroscience",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "images": 2,
+   "data": 1,
+   "columns": [
+    "ID",
+    "Control",
+    "Treated"
+   ]
+  },
+  {
+   "year": 2025,
+   "title": "Self-supervised segmentation of neuroinflammation images",
+   "journal": "arXiv",
+   "full": true,
+   "matches": [
+    "arxiv_page"
+   ],
+   "source": "arxiv",
+   "arxiv_note": "arXiv admin note: text overlap with the author's earlier workshop paper"
+  },
+  {
+   "year": 2024,
+   "title": "A wearable intervention and daily steps in 640 adults",
+   "journal": "Fictional Clinical Medicine",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "plant": "uniform",
+   "data": 1,
+   "columns": [
+    "ID",
+    "Daily steps",
+    "Weight (kg)"
+   ],
+   "body": [
+    "Daily steps were recorded by participants' wristbands."
+   ]
+  },
+  {
+   "year": 2024,
+   "title": "XQ-17 protects hippocampal neurons through the NLX3 pathway",
+   "journal": "Fictional Cell Reports",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "plant": "cross_b",
+   "images": 1,
+   "captions": [
+    "A: inflammation model, 48 h after XQ-17. B: inflammation model, vehicle."
+   ]
+  },
+  {
+   "year": 2024,
+   "title": "Sleep quality and cognition in older adults: a cross-sectional survey",
+   "journal": "Fictional Clinical Medicine",
+   "full": false,
+   "matches": [
+    "orcid"
+   ]
+  },
+  {
+   "year": 2023,
+   "title": "XQ-17 lowers serum CRP in mice",
+   "journal": "Fictional Journal of Neuroscience",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "plant": "offset",
+   "data": 1,
+   "columns": [
+    "ID",
+    "Control CRP (mg/L)",
+    "Treated CRP (mg/L)"
+   ],
+   "body": [
+    "The two groups were independent, with 24 mice each and one blood sample per mouse."
+   ]
+  },
+  {
+   "year": 2023,
+   "title": "Dose response of microglial activation to XQ-17",
+   "journal": "Fictional Cell Reports",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "plant": "shared_control",
+   "images": 2,
+   "captions": [
+    "A: control. B: low dose.",
+    "A: control, the same photo as Fig. 1A, shared by both figures. B: high dose."
+   ]
+  },
+  {
+   "year": 2023,
+   "title": "Counting cells with few labelled samples",
+   "journal": "arXiv",
+   "full": true,
+   "matches": [
+    "arxiv_page"
+   ],
+   "source": "arxiv"
+  },
+  {
+   "year": 2022,
+   "title": "Brief mindfulness training and anxiety scores",
+   "journal": "Fictional Clinical Medicine",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "body": [
+    "Anxiety fell more in the training group, t(46) = 1.78, p = .038, two-sided."
+   ]
+  },
+  {
+   "year": 2022,
+   "title": "Behavioural phenotype of NLX3-deficient mice",
+   "journal": "Fictional Journal of Neuroscience",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "images": 2,
+   "data": 1,
+   "columns": [
+    "ID",
+    "Control",
+    "Treated"
+   ]
+  },
+  {
+   "year": 2022,
+   "title": "Comparing assays for inflammatory cytokines",
+   "journal": "Fictional Cell Reports",
+   "full": false,
+   "matches": [
+    "orcid"
+   ]
+  },
+  {
+   "year": 2021,
+   "title": "NLX3 expression in the normally ageing hippocampus",
+   "journal": "Fictional Journal of Neuroscience",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "plant": "cross_a",
+   "images": 1,
+   "captions": [
+    "Hippocampus of normally ageing mice. A: 6 months. B: 18 months, untreated."
+   ]
+  },
+  {
+   "year": 2021,
+   "title": "A community cohort of patients with hypertension",
+   "journal": "Fictional Clinical Medicine",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "table": [
+    [
+     "",
+     "Follow-up (n = 212)"
+    ],
+    [
+     "Women",
+     "118 (55.7)"
+    ],
+    [
+     "Smokers",
+     "47 (22.2)"
+    ],
+    [
+     "Diabetes",
+     "39 (18.4)"
+    ],
+    [
+     "Coronary disease",
+     "26 (12.3)"
+    ],
+    [
+     "On diuretics",
+     "61 (28.8)"
+    ],
+    [
+     "Family history",
+     "84 (36.9)"
+    ],
+    [
+     "Living alone",
+     "33 (15.6)"
+    ]
+   ]
+  },
+  {
+   "year": 2021,
+   "title": "In vitro screening of NLX3 inhibitors",
+   "journal": "Fictional Cell Reports",
+   "full": false,
+   "matches": [
+    "orcid"
+   ],
+   "notices": [
+    {
+     "nature": "Retraction",
+     "date": "2023-06-14",
+     "reasons": [
+      "Unreliable Data",
+      "Original Data and/or Images not Provided and/or not Available"
+     ],
+     "doi": ""
+    }
+   ]
+  },
+  {
+   "year": 2020,
+   "title": "Chronic stress and hippocampal synaptic density",
+   "journal": "Fictional Journal of Neuroscience",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "images": 2,
+   "data": 1,
+   "columns": [
+    "ID",
+    "Control",
+    "Treated"
+   ]
+  },
+  {
+   "year": 2020,
+   "title": "A benchmark dataset for microscopy denoising",
+   "journal": "arXiv",
+   "full": true,
+   "matches": [
+    "arxiv_page"
+   ],
+   "source": "arxiv"
+  },
+  {
+   "year": 2020,
+   "title": "Antibiotic use in primary care hospitals",
+   "journal": "Fictional Clinical Medicine",
+   "full": false,
+   "matches": [
+    "orcid"
+   ]
+  },
+  {
+   "year": 2019,
+   "title": "Optimising culture conditions for microglia",
+   "journal": "Fictional Cell Reports",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "images": 1,
+   "data": 1,
+   "columns": [
+    "ID",
+    "Control",
+    "Treated"
+   ]
+  },
+  {
+   "year": 2019,
+   "title": "Body weight in a mouse model of inflammation",
+   "journal": "Fictional Journal of Neuroscience",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "notices": [
+    {
+     "nature": "Correction",
+     "date": "2020-02-10",
+     "reasons": [
+      "Error in Text"
+     ],
+     "doi": ""
+    }
+   ]
+  },
+  {
+   "year": 2018,
+   "title": "An immunofluorescence protocol for hippocampal slices",
+   "journal": "Fictional Journal of Neuroscience",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "images": 2
+  },
+  {
+   "year": 2018,
+   "title": "Screen time and sleep in adolescents",
+   "journal": "Fictional Clinical Medicine",
+   "full": false,
+   "matches": [
+    "orcid"
+   ]
+  },
+  {
+   "year": 2017,
+   "title": "Cloning and expression of NLX3",
+   "journal": "Fictional Cell Reports",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "images": 1
+  },
+  {
+   "year": 2016,
+   "title": "Pain scores among outpatients",
+   "journal": "Fictional Clinical Medicine",
+   "full": true,
+   "matches": [
+    "orcid"
+   ],
+   "data": 1,
+   "columns": [
+    "ID",
+    "Control",
+    "Treated"
+   ]
+  },
+  {
+   "year": 2015,
+   "title": "Progress in neuroinflammation research",
+   "journal": "Fictional Journal of Neuroscience",
+   "full": false,
+   "matches": [
+    "orcid"
+   ]
+  }
+ ]
+}

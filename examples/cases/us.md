@@ -5,7 +5,7 @@ Both papers were retracted, and the data behind them are public.
 Before you read on:
 
 - The outcomes were already known, so **this is not a blind test**.
-- 🔴 means "no ordinary mistake explains this". It is not a finding of misconduct. Where one exists, it was made by the institution, and we link to it.
+- 🔴 suspected fabrication and 🟠 suspected falsification are this tool's levels. They describe the data and are not a finding of misconduct. Where one exists, it was made by the institution, and we link to it.
 - Data Colada found these problems first. We checked whether this skill finds them too.
 - We describe data, not people.
 
@@ -33,23 +33,24 @@ uv run --with xlrd examples/cases/mileage.py /tmp/driving.xls
 
 **What it found**
 
-The first command reports two things that matter here:
+The first command reports three things that matter here:
 
+- `uniform_random`: miles driven, the difference between the two readings, can't be told apart from uniform random numbers (n = 13,488, from 8 to 49,997, Kolmogorov–Smirnov p = .82).
 - `mixed_font`: the starting readings for the first car are in two fonts, 6,744 cells in Cambria and 6,744 in Calibri.
 - `round_numbers`: 14.4% of the starting readings are multiples of 100. In the later readings it is 1.1%, about what chance gives.
 
 It also flags uneven last digits, which is the same rounding seen another way, and repeats between the first car and the all-cars total. Those repeats are normal: many customers have only one car.
 
-The skill then tells the agent to look at the distribution of key variables. The second command does that:
+The second command shows the distribution in detail:
 
 - **Miles driven are flat.** Each 5,000-mile bin from 0 to 50,000 holds between 1,298 and 1,400 customers.
 - **They stop at 50,000.** The highest value is 49,997.
 - **Only one font has round numbers.** 1,275 of the Calibri readings are multiples of 1,000, against 5 in Cambria.
 
-**Verdict: 🔴 not a slip**
+**Level: 🔴 suspected fabrication**
 
 - **The conflict**: the paper presents these as odometer readings reported by customers.
-- **Mistakes we tried**
+- **Errors we tested**
   - Two files were merged, which explains the fonts. That doesn't explain why customers in one file round their numbers and those in the other don't.
   - Extreme values were trimmed. That explains the cutoff but not the flat shape below it.
   - The readings cover different lengths of time. That spreads the values out, but it doesn't make 500 miles as common as 40,000.
@@ -85,10 +86,10 @@ python3 skills/paper-lie-detector/scripts/check_data.py /tmp/study4.csv
 
 The script also reports `repeated_run` between `timeUses_1` and `timeUses_2`. That is harmless: they look like the times of the first and last click on a page, which are the same for anyone who clicked once.
 
-**Verdict: 🔴 not a slip**
+**Level: 🟠 suspected falsification**
 
 - **The conflict**: the paper treats these as the scores participants earned.
-- **Mistakes we tried**
+- **Errors we tested**
   - Rows added later would sit at the end of the group, not throughout it.
   - A second sort key would also disturb the 135 rows in the other group.
   - Honest corrections made after sorting would go both ways and appear in both groups.

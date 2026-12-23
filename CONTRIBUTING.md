@@ -15,10 +15,12 @@
 ## 本地测试
 
 ```bash
-python3 -m unittest tests.test_stats tests.test_data tests.test_refs tests.test_repo
-uv run --no-project --with numpy --with opencv-python-headless --with pypdfium2 python -m unittest tests.test_images
+python3 -m unittest tests.test_stats tests.test_data tests.test_refs tests.test_repo tests.test_report
+uv run --no-project --with numpy --with opencv-python-headless --with pypdfium2 --with openpyxl --with xlrd python -m unittest tests.test_images tests.test_batch
 ```
 
 改动检查逻辑时，两种测试都要有：该报的报出来，诚实的数据不报。
 
 改动 `SKILL.md` 或 `references/` 时，用[示例论文](examples/demo/paper.md)跑一遍，再对照[答案](examples/demo/answers.md)。不要让 agent 看到答案。示例图片和附表由 [make_demo.py](examples/demo/make_demo.py) 生成。
+
+网站上的示例报告由 [batch-demo](examples/batch-demo/make_demo.py) 生成，人物和论文全部虚构。不要把真人的报告提交到仓库。改了网站标题之后，重跑 `assets/make_font.py`。
